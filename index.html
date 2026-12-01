@@ -301,7 +301,7 @@
   body.dark-mode #sh-users [style*="color:#8EC5D5"] { color: var(--c-vein-soft) !important; }
 
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: auto; }
   body {
     font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, "SimSun", "PingFang SC", "Microsoft YaHei", serif;
     background: var(--paper);
@@ -4868,7 +4868,7 @@ function closeNav() {
       var target = document.getElementById(id);
       if (target) {
         var top = target.getBoundingClientRect().top + window.scrollY - 70;
-        window.scrollTo({ top: top, behavior: 'smooth' });
+        window.scrollTo({ top: top, behavior: 'auto' });
       }
     });
   });
@@ -4883,7 +4883,7 @@ function closeNav() {
       var target = document.getElementById(id);
       if (target) {
         var top = target.getBoundingClientRect().top + window.scrollY - 70;
-        window.scrollTo({ top: top, behavior: 'smooth' });
+        window.scrollTo({ top: top, behavior: 'auto' });
       }
     });
   });
@@ -4926,7 +4926,7 @@ window.addEventListener('resize', function() {
   window.addEventListener('scroll', updateProgress, { passive: true });
   window.addEventListener('resize', updateProgress);
   if (btt) btt.addEventListener('click', function(){
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   });
   updateProgress();
 })();
@@ -4944,7 +4944,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     if (target && !isMobile) {
       e.preventDefault();
       var top = target.getBoundingClientRect().top + window.scrollY - 70;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      window.scrollTo({ top: top, behavior: 'auto' });
     }
   });
 });
@@ -5217,20 +5217,6 @@ initMobileMode();
     });
     el.addEventListener('mouseleave', () => {
       el.style.transform = 'translate(0, 0)';
-    });
-  });
-
-  // 5. 平滑滚动增强 - 导航点击
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      if (document.body.classList.contains('mobile-page')) return;
-      const href = this.getAttribute('href');
-      if (!href || href === '#') return;
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
     });
   });
 
