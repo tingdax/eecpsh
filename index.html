@@ -1148,12 +1148,8 @@
   }
 
   /* ===== RESPONSIVE ===== */
-  /* Dark mode for top nav (auto via prefers-color-scheme + JS time-based) */
-  @media (prefers-color-scheme: dark) {
-    .topnav:not(.nav-light) { background: rgba(15,20,26,0.94); }
-    .topnav:not(.nav-light) .brand { color: var(--gold-bright); }
-    .topnav:not(.nav-light) .main-menu > li > .menu-trigger { color: rgba(245,240,232,0.75); }
-  }
+  /* 主题固定为浅色（白/米白主调）：已移除 prefers-color-scheme 深色规则，
+     避免系统/时间自动切换深色后出现"浅底浅字"不可读问题 */
 
   @media (max-width: 900px) {
     /* Mobile: show topbar, hide main menu, show hamburger, show drawer */
@@ -1718,6 +1714,7 @@
         <a href="#policy" data-section="policy"><span class="sub-label">政策东风</span><span class="sub-num">04</span></a>
         <a href="#center-policy" data-section="center-policy"><span class="sub-label">中心建设政策</span><span class="sub-num">05</span></a>
         <a href="#center-equip" data-section="center-equip"><span class="sub-label">设备配置标准</span><span class="sub-num">06</span></a>
+        <a href="#center-layout" data-section="center-layout"><span class="sub-label">中心平面布置方案</span><span class="sub-num">06A</span></a>
         <a href="#tech-history" data-section="tech-history"><span class="sub-label">技术发展历程</span><span class="sub-num">07</span></a>
       </div>
     </li>
@@ -1787,10 +1784,6 @@
   <div class="topnav-right">
     <button class="hamburger" id="hamburger" aria-label="目录菜单" aria-expanded="false" aria-controls="navDrawer">
       <span></span><span></span><span></span>
-    </button>
-    <button class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false" title="切换深色 / 浅色">
-      <span class="tt-sun" aria-hidden="true">☀</span>
-      <span class="tt-moon" aria-hidden="true">☾</span>
     </button>
   </div>
 </header>
@@ -1933,6 +1926,7 @@
       <li><a href="#policy">政策东风</a></li>
       <li><a href="#center-policy">中心建设政策</a></li>
       <li><a href="#center-equip">设备配置标准</a></li>
+      <li><a href="#center-layout">中心平面布置方案</a></li>
       <li><a href="#tech-history">技术发展历程</a></li>
       <li><a href="#principle">工作原理</a></li>
       <li><a href="#nanshui">南水北调血流动力学</a></li>
@@ -2236,6 +2230,202 @@
 
   <div class="hl-box gold-l">
     <strong>给经销商的策略：</strong>告诉主任不用一次性买齐。分三步走——基础设备先建中心，CPET扩展评估能力，EECP成为核心竞争力。每一步的逻辑清晰、预算可控、风险最低。
+  </div>
+</section>
+
+
+<!-- ===== 06A 平面布置方案 ===== -->
+<section class="section" id="center-layout">
+  <div class="section-num blue">Section 06A</div>
+  <div class="sec-badge director">🏛️ 院长汇报</div>
+
+  <h2>心脏康复中心 —— 平面布置方案</h2>
+  <p class="section-lead">评估 — 处方 — 治疗 — 复评动线闭环。约 400㎡ 参考方案，五大功能区协同布局；实际开间按现场条件调整。</p>
+
+  <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:18px;">
+<svg viewBox="0 0 1200 760" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="心脏康复中心平面布置图">
+    <defs>
+      <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#e06c42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <pattern id="hatch" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="12" stroke="#e3ddd0" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+
+    <!-- 6MWT lane -->
+    <rect x="70" y="70" width="1060" height="58" fill="#fbf6ea" stroke="#b99a4a" stroke-width="1.5"/>
+    <text x="86" y="92" font-size="14" fill="#7a6320" font-weight="600">六分钟步行试验（6MWT）直线走廊</text>
+    <text x="86" y="112" font-size="11.5" fill="#9a854f">直线 ≈ 30 m · 起终点标记 · 中途设座位与血压测量点</text>
+    <g font-size="11" fill="#8a7a52" text-anchor="middle">
+      <line x1="70" y1="118" x2="70" y2="128" stroke="#b99a4a"/><text x="70" y="145">0m</text>
+      <line x1="247" y1="118" x2="247" y2="128" stroke="#b99a4a"/><text x="247" y="145">5m</text>
+      <line x1="423" y1="118" x2="423" y2="128" stroke="#b99a4a"/><text x="423" y="145">10m</text>
+      <line x1="600" y1="118" x2="600" y2="128" stroke="#b99a4a"/><text x="600" y="145">15m</text>
+      <line x1="777" y1="118" x2="777" y2="128" stroke="#b99a4a"/><text x="777" y="145">20m</text>
+      <line x1="953" y1="118" x2="953" y2="128" stroke="#b99a4a"/><text x="953" y="145">25m</text>
+      <line x1="1130" y1="118" x2="1130" y2="128" stroke="#b99a4a"/><text x="1130" y="145">30m</text>
+    </g>
+
+    <!-- TOP rooms y=150..400 -->
+    <!-- T1 接待 -->
+    <rect x="70" y="150" width="250" height="250" fill="#f7f3e8" stroke="#b99a4a" stroke-width="1.5"/>
+    <text x="195" y="176" font-size="14" fill="#7a6320" font-weight="600" text-anchor="middle">接待 · 候诊 · 登记</text>
+    <g font-size="12.5" fill="#5c5140" text-anchor="middle">
+      <rect x="110" y="196" width="170" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="195" y="216">接待登记台</text>
+      <rect x="110" y="236" width="170" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="195" y="256">候诊等候区</text>
+      <rect x="110" y="276" width="170" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="195" y="296">患者建档 / 分诊</text>
+    </g>
+    <!-- T2 诊室 -->
+    <rect x="320" y="150" width="280" height="250" fill="#f7f3e8" stroke="#b99a4a" stroke-width="1.5"/>
+    <text x="460" y="176" font-size="14" fill="#7a6320" font-weight="600" text-anchor="middle">医生诊室 · 运动处方</text>
+    <g font-size="12.5" fill="#5c5140" text-anchor="middle">
+      <rect x="350" y="190" width="220" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="460" y="210">医生诊室 / 复诊</text>
+      <rect x="350" y="228" width="220" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="460" y="248">运动处方制定</text>
+      <rect x="350" y="266" width="220" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="460" y="286">心理测评 / 睡眠评估</text>
+      <rect x="350" y="304" width="220" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="460" y="324">健康教育 / 营养处方</text>
+    </g>
+    <!-- T3 CPET -->
+    <rect x="600" y="150" width="270" height="250" fill="#eaf1fb" stroke="#5576d1" stroke-width="1.5"/>
+    <text x="735" y="176" font-size="14" fill="#293f76" font-weight="600" text-anchor="middle">CPET 心肺运动试验室</text>
+    <g font-size="12.5" fill="#2f4573" text-anchor="middle">
+      <rect x="632" y="190" width="206" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="735" y="210">运动跑台 + 气体代谢分析</text>
+      <rect x="632" y="228" width="206" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="735" y="248">12 导联心电 / 血压监测</text>
+      <rect x="632" y="266" width="206" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="735" y="286">运动负荷分级试验</text>
+      <rect x="632" y="304" width="206" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="735" y="324">VO₂max / 无氧阈测定</text>
+    </g>
+    <!-- T4 功能检测 -->
+    <rect x="870" y="150" width="260" height="250" fill="#eaf1fb" stroke="#5576d1" stroke-width="1.5"/>
+    <text x="1000" y="176" font-size="14" fill="#293f76" font-weight="600" text-anchor="middle">功能检测室</text>
+    <g font-size="12" fill="#2f4573" text-anchor="middle">
+      <rect x="890" y="190" width="220" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="1000" y="210">无创血流动力检测系统</text>
+      <rect x="890" y="228" width="220" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="1000" y="248">动脉硬化 / 血管内皮检测</text>
+      <rect x="890" y="266" width="220" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="1000" y="286">静息心电 · 血压 · 血氧</text>
+      <rect x="890" y="304" width="220" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="1000" y="324">体适能 / 平衡功能评估</text>
+    </g>
+
+    <!-- CORRIDOR y=400..455 -->
+    <rect x="70" y="400" width="1060" height="55" fill="#f4f1ea" stroke="#c9c2b2" stroke-width="1"/>
+    <text x="86" y="420" font-size="11" fill="#8a8272">中央通道 · 护士站监护视线贯通</text>
+    <g font-size="12" fill="#41546b" text-anchor="middle">
+      <rect x="100" y="408" width="104" height="38" rx="6" fill="#fff" stroke="#d0453a"/><text x="152" y="432" fill="#b6382f" font-weight="600">AED</text>
+      <rect x="212" y="408" width="112" height="38" rx="6" fill="#fff" stroke="#d0453a"/><text x="268" y="432" fill="#b6382f">抢救车</text>
+      <rect x="332" y="405" width="230" height="44" rx="6" fill="#eef2f8" stroke="#293f76"/><text x="447" y="424" fill="#293f76" font-weight="600">护士站 · 中央心电监护</text>
+      <text x="447" y="440" font-size="10.5" fill="#5c6c82">遥测监护 · 全程可视</text>
+      <rect x="570" y="408" width="130" height="38" rx="6" fill="#fff" stroke="#c9c2b2"/><text x="635" y="432">供氧 / 吸引</text>
+      <rect x="708" y="408" width="130" height="38" rx="6" fill="#fff" stroke="#c9c2b2"/><text x="773" y="432">急救药品箱</text>
+    </g>
+
+    <!-- BOTTOM rooms y=455..690 -->
+    <!-- B1 EECP -->
+    <rect x="70" y="455" width="290" height="235" fill="#fdece7" stroke="#e06c42" stroke-width="2"/>
+    <text x="215" y="481" font-size="14" fill="#b6382f" font-weight="600" text-anchor="middle">EECP 体外反搏治疗区</text>
+    <g font-size="12" fill="#8c3b2e" text-anchor="middle">
+      <rect x="92" y="496" width="120" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="152" y="516">治疗床 01</text>
+      <rect x="218" y="496" width="120" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="278" y="516">治疗床 02</text>
+      <rect x="92" y="534" width="120" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="152" y="554">治疗床 03</text>
+      <rect x="218" y="534" width="120" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="278" y="554">治疗床 04</text>
+      <rect x="92" y="572" width="246" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="215" y="592">心电监护 · 呼叫系统 · 气囊主机</text>
+      <rect x="92" y="610" width="246" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="215" y="630">隔帘分区 · 私密安静 · 独立回路</text>
+    </g>
+    <!-- B2 有氧 -->
+    <rect x="360" y="455" width="280" height="235" fill="#eaf5ee" stroke="#3e8e5a" stroke-width="1.5"/>
+    <text x="500" y="481" font-size="14" fill="#2e5e3d" font-weight="600" text-anchor="middle">有氧运动训练区</text>
+    <g font-size="12.5" fill="#2f5c3e" text-anchor="middle">
+      <rect x="382" y="496" width="236" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="500" y="516">功率车 ×2（卧式 / 立式）</text>
+      <rect x="382" y="534" width="236" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="500" y="554">康复跑台 ×2</text>
+      <rect x="382" y="572" width="113" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="438" y="592">椭圆机</text>
+      <rect x="505" y="572" width="113" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="561" y="592">遥测心电</text>
+      <rect x="382" y="610" width="236" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="500" y="630">按运动处方分级训练</text>
+    </g>
+    <!-- B3 抗阻 -->
+    <rect x="640" y="455" width="260" height="235" fill="#eaf5ee" stroke="#3e8e5a" stroke-width="1.5"/>
+    <text x="770" y="481" font-size="14" fill="#2e5e3d" font-weight="600" text-anchor="middle">抗阻 · 柔韧训练区</text>
+    <g font-size="12" fill="#2f5c3e" text-anchor="middle">
+      <rect x="660" y="496" width="220" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="770" y="516">可调式抗阻训练器</text>
+      <rect x="660" y="534" width="220" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="770" y="554">哑铃 / 弹力带套装</text>
+      <rect x="660" y="572" width="220" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="770" y="592">平衡与柔韧训练</text>
+      <rect x="660" y="610" width="220" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="770" y="630">呼吸功能训练器</text>
+    </g>
+    <!-- B4 辅助 -->
+    <rect x="900" y="455" width="230" height="235" fill="#f7f3e8" stroke="#b99a4a" stroke-width="1.5"/>
+    <text x="1015" y="481" font-size="14" fill="#7a6320" font-weight="600" text-anchor="middle">辅助用房</text>
+    <g font-size="12.5" fill="#5c5140" text-anchor="middle">
+      <rect x="918" y="496" width="194" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="1015" y="516">更衣室 / 储物柜</text>
+      <rect x="918" y="534" width="93" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="964" y="554">卫生间</text>
+      <rect x="1019" y="534" width="93" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="1065" y="554">备品间</text>
+      <rect x="918" y="572" width="194" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="1015" y="592">治疗准备 / 无菌存放</text>
+      <rect x="918" y="610" width="194" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="1015" y="630">信息终端 / 数据管理</text>
+    </g>
+
+    <!-- Flow badges -->
+    <g font-size="12" fill="#fff" font-weight="700" text-anchor="middle">
+      <circle cx="312" cy="164" r="12" fill="#e06c42"/><text x="312" y="169">1</text>
+      <circle cx="592" cy="164" r="12" fill="#e06c42"/><text x="592" y="169">2</text>
+      <circle cx="862" cy="164" r="12" fill="#e06c42"/><text x="862" y="169">3</text>
+      <circle cx="1122" cy="428" r="12" fill="#e06c42"/><text x="1122" y="433">4</text>
+      <circle cx="352" cy="470" r="12" fill="#e06c42"/><text x="352" y="475">5</text>
+    </g>
+
+    <!-- Entrance / exit arrows -->
+    <line x1="30" y1="330" x2="66" y2="330" stroke="#e06c42" stroke-width="2.5" marker-end="url(#arw)"/>
+    <text x="30" y="318" font-size="11.5" fill="#b6382f">入口</text>
+    <line x1="1015" y1="692" x2="1015" y2="726" stroke="#e06c42" stroke-width="2.5" marker-end="url(#arw)"/>
+    <text x="1024" y="722" font-size="11.5" fill="#b6382f">出口</text>
+
+    <!-- Scale bar -->
+    <g font-size="11" fill="#6b7785">
+      <line x1="70" y1="744" x2="270" y2="744" stroke="#6b7785" stroke-width="2"/>
+      <line x1="70" y1="739" x2="70" y2="749" stroke="#6b7785"/><line x1="170" y1="739" x2="170" y2="749" stroke="#6b7785"/><line x1="270" y1="739" x2="270" y2="749" stroke="#6b7785"/>
+      <text x="170" y="740" text-anchor="middle" fill="#fff" font-size="10"> </text>
+      <text x="286" y="748">0 — 5 m（示意）</text>
+    </g>
+  </svg>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.82rem;color:var(--ink3);margin-bottom:28px;">
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#eaf1fb;border:1.5px solid #5576d1;margin-right:6px;"></span>功能评估区</span>
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#eaf5ee;border:1.5px solid #3e8e5a;margin-right:6px;"></span>运动治疗训练区</span>
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#fdece7;border:1.5px solid #e06c42;margin-right:6px;"></span>EECP 体外反搏治疗区</span>
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#f7f3e8;border:1.5px solid #b99a4a;margin-right:6px;"></span>接诊 / 辅助用房</span>
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#f4f1ea;border:1.5px solid #c9c2b2;margin-right:6px;"></span>公共通道 / 急救</span>
+    <span style="color:#b6382f;">① → ⑤ 为患者动线顺序</span>
+  </div>
+
+  <h3>各区设备配置</h3>
+  <div class="card-grid card-grid-2x2">
+    <div class="card blue-t">
+      <h4>📊 功能评估区（蓝）</h4>
+      <p>CPET 心肺运动试验（跑台+气体代谢分析、VO₂max/无氧阈）、6MWT 直线走廊约 30m、无创血流动力检测系统、动脉硬化与血管内皮检测、体适能与平衡评估。</p>
+    </div>
+    <div class="card green-t">
+      <h4>🏋️ 运动治疗训练区（绿）</h4>
+      <p>功率车 ×2（卧式/立式）、康复跑台 ×2、椭圆机、可调式抗阻训练器、哑铃弹力带、平衡柔韧训练、呼吸功能训练器；遥测心电监护全覆盖。</p>
+    </div>
+    <div class="card orange-t">
+      <h4>💓 EECP 体外反搏治疗区（橙红）</h4>
+      <p>气囊式体外反搏治疗床 ×4（参考）、独立气囊主机与回路、每床心电监护与呼叫系统、隔帘分床私密安静；紧邻护士站，AED / 抢救车 5m 内可达。</p>
+    </div>
+    <div class="card">
+      <h4>🏥 接诊与辅助用房（米黄）</h4>
+      <p>接待建档、医生诊室与运动处方、心理测评与健康教育；中央通道设 AED、抢救车、供氧吸引、急救药品箱；更衣储物、卫生间、备品间与信息数据终端。</p>
+    </div>
+  </div>
+
+  <h3>设计要点与患者动线</h3>
+  <table class="data-table">
+    <tr><th style="width:26%;">要点</th><th>说明</th></tr>
+    <tr><td><strong>① → ⑤ 动线闭环</strong></td><td>接待建档 → 诊室评估与运动处方 → CPET / 6MWT / 无创血流动力检测 → 中央通道护士站复核 → 进入 EECP 治疗区或运动训练区，结束后原路复评离院。</td></tr>
+    <tr><td><strong>监护视线贯通</strong></td><td>护士站置于中央通道，可同时俯瞰评估区、有氧训练区与 EECP 治疗区；训练区遥测心电全覆盖，风险事件第一时间处置。</td></tr>
+    <tr><td><strong>EECP 区独立性</strong></td><td>反搏治疗需平卧约 1 小时，布置于相对安静一侧，隔帘分床、避免人流穿行；每床预留设备检修与气囊管路空间。</td></tr>
+    <tr><td><strong>6MWT 直线走廊</strong></td><td>贯穿全长约 30m，两端与中途设座位及血压测量点，兼作日常通行，不与急救通道冲突。</td></tr>
+    <tr><td><strong>感控与无障碍</strong></td><td>评估、治疗分区减少交叉；通道净宽满足无障碍与轮椅通行；AED 与抢救车沿通道布点，30 秒可取用。</td></tr>
+    <tr><td><strong>电气与数据</strong></td><td>治疗工位预留独立电源与接地；EECP 主机区考虑承重、噪声与散热；信息终端接入心脏康复管理系统，实现处方—训练—随访数据闭环。</td></tr>
+  </table>
+
+  <div class="hl-box gold-l" style="margin-top:26px;">
+    <strong>说明：</strong>本图为功能分区与设备布局的<strong>建议示意方案</strong>，非施工图。实际面积、开间、门洞与消防疏散须结合现场条件，并符合《综合医院建筑设计规范》及当地消防、感控要求后由专业设计单位深化。
   </div>
 </section>
 
@@ -4645,6 +4835,7 @@ var pages = [
   {id:'policy',title:'政策东风'},
   {id:'center-policy',title:'中心建设政策'},
   {id:'center-equip',title:'设备配置标准'},
+  {id:'center-layout',title:'中心平面布置方案'},
   {id:'tech-history',title:'技术发展历程'},
   {id:'principle',title:'工作原理'},
   {id:'nanshui',title:'南水北调血流动力学'},
@@ -4962,68 +5153,17 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') closeQRModal();
 });
 
-// ===== NAV Adaptive: system dark mode + sunrise/sunset + manual toggle =====
+// ===== NAV Theme: 固定浅色（白/米白主调） =====
+// 原逻辑含"晚间 19 点后 / 系统深色自动切换 + 手动切换"，但深色模式的背景适配不完整，
+// 会出现浅底浅字不可读。现固定为浅色：忽略 localStorage 残留偏好与系统/时间自动切换。
 (function() {
   var topnav = document.getElementById('topnav');
   var drawer = document.getElementById('navDrawer');
   var themeBtn = document.getElementById('themeToggle');
-
-  // 1) 读取手动偏好（localStorage 优先于系统 / 时间）
-  var storedPref = null;
-  try { storedPref = localStorage.getItem('omay-theme'); } catch(e) {}
-
-  function isTimeDark() {
-    var hour = new Date().getHours();
-    return (hour < 6 || hour >= 19);
-  }
-
-  function applyTheme(mode) {
-    // mode: 'dark' | 'light' | 'auto'
-    var resolved;
-    if (mode === 'auto') {
-      var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      resolved = isTimeDark() || sysDark ? 'dark' : 'light';
-    } else {
-      resolved = mode;
-    }
-    var isDark = (resolved === 'dark');
-    document.body.classList.toggle('dark-mode', isDark);
-    if (topnav) topnav.classList.toggle('nav-dark', isDark);
-    if (drawer) drawer.classList.toggle('nav-dark-drawer', isDark);
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-pressed', String(isDark));
-      themeBtn.title = isDark ? '切换到浅色' : '切换到深色';
-    }
-  }
-
-  // 2) 初始化
-  applyTheme(storedPref || 'light'); // 默认浅色：白/米白主调
-
-  // 3) 手动切换按钮：light ⇄ dark（取消 auto）
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function() {
-      var nowDark = document.body.classList.contains('dark-mode');
-      var next = nowDark ? 'light' : 'dark';
-      try { localStorage.setItem('omay-theme', next); } catch(e) {}
-      applyTheme(next);
-    });
-  }
-
-  // 4) 跟随系统 dark mode 变化（仅在 auto 时响应）
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
-      var cur = null;
-      try { cur = localStorage.getItem('omay-theme'); } catch(e) {}
-      if (!cur) applyTheme('auto');
-    });
-  }
-
-  // 5) 时间切换（仅在 auto 时响应，每 15 分钟）
-  setInterval(function() {
-    var cur = null;
-    try { cur = localStorage.getItem('omay-theme'); } catch(e) {}
-    if (!cur) applyTheme('auto');
-  }, 15 * 60 * 1000);
+  document.body.classList.remove('dark-mode');
+  if (topnav) topnav.classList.remove('nav-dark');
+  if (drawer) drawer.classList.remove('nav-dark-drawer');
+  if (themeBtn) themeBtn.style.display = 'none';
 })();
 
 // ===== 动效系统 =====

@@ -1148,12 +1148,8 @@
   }
 
   /* ===== RESPONSIVE ===== */
-  /* Dark mode for top nav (auto via prefers-color-scheme + JS time-based) */
-  @media (prefers-color-scheme: dark) {
-    .topnav:not(.nav-light) { background: rgba(15,20,26,0.94); }
-    .topnav:not(.nav-light) .brand { color: var(--gold-bright); }
-    .topnav:not(.nav-light) .main-menu > li > .menu-trigger { color: rgba(245,240,232,0.75); }
-  }
+  /* 主题固定为浅色（白/米白主调）：已移除 prefers-color-scheme 深色规则，
+     避免系统/时间自动切换深色后出现"浅底浅字"不可读问题 */
 
   @media (max-width: 900px) {
     /* Mobile: show topbar, hide main menu, show hamburger, show drawer */
@@ -1613,6 +1609,83 @@
   .lb-close { position:absolute; top:20px; right:28px; color:white; font-size:42px; font-weight:300; cursor:pointer; z-index:10000; line-height:1; transition:color .2s; }
   .lb-close:hover { color: var(--red); }
   .lb-caption { color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-top: 16px; text-align: center; }
+
+  /* ===== 2026-12 浅色主题：白色 / 米白背景 ===== */
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBFAF7 100%) !important;
+    color: #1A1A1A !important;
+  }
+  :is(.section-red,.section-gold) {
+    background: linear-gradient(180deg, #FFFDF9 0%, #F8F1E9 100%) !important;
+  }
+  :is(.dept-section-purple) { background: #FCFAF7 !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) h2,
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) h3 { color: #1A1A1A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .section-lead { color: #5A5A5A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .section-num { color: #9B1B30 !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .card {
+    background: #FFFFFF !important;
+    border-top-color: #C41E3A !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05) !important;
+  }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .card h4 { color: #1A1A1A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .card p,
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .card .detail { color: #5A5A5A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .stat-card { background: #FFFFFF !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .stat-card .label { color: #3A3A3A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .stat-card .detail { color: #8A8A8A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .stat-card .num { color: #1A1A1A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .stat-card .num.red { color: #C41E3A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .stat-card .num.gold { color: #A67C00 !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .stat-card .num.blue { color: #1A5C6E !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .stat-card .num.green { color: #2E8B57 !important; }
+  /* 封面转米白 */
+  .cover { background: linear-gradient(160deg,#FFFFFF 0%,#FFFDF8 45%,#F7F1E9 100%) !important; color: #1A1A1A !important; }
+  .cover::before { background: radial-gradient(ellipse, rgba(196,30,58,0.07) 0%, transparent 70%) !important; }
+  .cover::after { background: linear-gradient(to top, rgba(247,241,233,0.9), transparent) !important; }
+  .cover-topline span { color: #9B1B30 !important; }
+  .cover-topline .line { background: #C41E3A !important; }
+  .cover h1 { color: #1A1A1A !important; }
+  .cover h1 .hl { color: #A67C00 !important; }
+  .cover h1 .hr { color: #C41E3A !important; }
+  .cover-sub { color: #5A5A5A !important; }
+  .cover-stat .num, .cover-stat .num.white { color: #1A1A1A !important; }
+  .cover-stat .num.gold { color: #A67C00 !important; }
+  .cover-stat .num.red { color: #C41E3A !important; }
+  .cover-stat .label { color: #5A5A5A !important; }
+  .cover-divider { background: rgba(26,92,110,0.15) !important; }
+  .cover-author { color: #8A8A8A !important; border-top-color: rgba(26,92,110,0.15) !important; }
+/* ===== 2026-12 浅色主题补充修复 ===== */
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .tl-year { color: #5A5A5A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .tl-year.red { color: #C41E3A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .tl-year.gold { color: #A67C00 !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .adv-card .benefits li { color: #C41E3A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .adv-card .desc { color: #5A5A5A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .dept-card { background: #FFFFFF !important; border-color: rgba(26,92,110,0.15) !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .dept-card h4 { color: #1A1A1A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .dept-card .mechanism { color: #5A5A5A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .dept-card .indications { color: #1A1A1A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .data-table { color: #1A1A1A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .data-table td { background: #FBFAF7 !important; color: #1A1A1A !important; border-bottom-color: rgba(26,92,110,0.15) !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .data-table th { background: #F5EBE0 !important; color: #1A1A1A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .data-table .highlight { color: #A67C00 !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .hl-row td { background: #FBEFEC !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .sh-bar .sh-stat .num { color: #A67C00 !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .sh-bar .sh-stat .label { color: #5A5A5A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .sh-user-card { background: #FFFFFF !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .sh-user-card .hospital-name { color: #1A1A1A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .sh-user-card .dept-name { color: #A67C00 !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .sh-user-card .user-note,
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .sh-note { color: #5A5A5A !important; }
+  :is(.section-dark,.dept-section-dark,.section-red,.section-gold,.dept-section-purple) .sh-note { background: #F5EBE0 !important; }
+  /* CTA 区转米白 */
+  .cta-section { background: linear-gradient(180deg,#FFFDF9 0%,#F8F1E9 100%) !important; color: #1A1A1A !important; }
+  .cta-section h2 { color: #1A1A1A !important; }
+  .cta-section .cta-sub { color: #5A5A5A !important; }
+  .cta-step .snum { color: #A67C00 !important; }
+  .cta-step .slab { color: #5A5A5A !important; }
+  /* 页脚转米白 */
+  .footer { background: #F5EBE0 !important; color: #5A5A5A !important; }
 </style>
 </head>
 <body>
@@ -1641,6 +1714,7 @@
         <a href="#policy" data-section="policy"><span class="sub-label">政策东风</span><span class="sub-num">04</span></a>
         <a href="#center-policy" data-section="center-policy"><span class="sub-label">中心建设政策</span><span class="sub-num">05</span></a>
         <a href="#center-equip" data-section="center-equip"><span class="sub-label">设备配置标准</span><span class="sub-num">06</span></a>
+        <a href="#center-layout" data-section="center-layout"><span class="sub-label">中心平面布置方案</span><span class="sub-num">06A</span></a>
         <a href="#tech-history" data-section="tech-history"><span class="sub-label">技术发展历程</span><span class="sub-num">07</span></a>
       </div>
     </li>
@@ -1710,10 +1784,6 @@
   <div class="topnav-right">
     <button class="hamburger" id="hamburger" aria-label="目录菜单" aria-expanded="false" aria-controls="navDrawer">
       <span></span><span></span><span></span>
-    </button>
-    <button class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false" title="切换深色 / 浅色">
-      <span class="tt-sun" aria-hidden="true">☀</span>
-      <span class="tt-moon" aria-hidden="true">☾</span>
     </button>
   </div>
 </header>
@@ -1835,7 +1905,7 @@
     <div class="cover-divider"></div>
     <div class="cover-stat"><div class="num gold">5.1亿</div><div class="label">中国心血管病患者基数</div></div>
     <div class="cover-divider"></div>
-    <div class="cover-stat"><div class="num white">14部</div><div class="label">国际指南推荐</div></div>
+    <div class="cover-stat"><div class="num white">13部</div><div class="label">指南与共识推荐</div></div>
     <div class="cover-divider"></div>
     <div class="cover-stat"><div class="num red">71%</div><div class="label">心绞痛改善率</div></div>
     <div class="cover-divider"></div>
@@ -1856,6 +1926,7 @@
       <li><a href="#policy">政策东风</a></li>
       <li><a href="#center-policy">中心建设政策</a></li>
       <li><a href="#center-equip">设备配置标准</a></li>
+      <li><a href="#center-layout">中心平面布置方案</a></li>
       <li><a href="#tech-history">技术发展历程</a></li>
       <li><a href="#principle">工作原理</a></li>
       <li><a href="#nanshui">南水北调血流动力学</a></li>
@@ -1938,40 +2009,40 @@
       <div class="sh-stat"><div class="num">273万</div><div class="label">估算心血管高危人群</div></div>
       <div class="sh-stat"><div class="num">&lt;12%</div><div class="label">心康参与率（远低发达国家）</div></div>
     </div>
-    <p style="color:rgba(245,240,232,0.55);font-size:0.85rem;margin-top:8px;">数据来源：上海市统计局2025年公报 · 《中国心血管健康与疾病报告2024》· 上海心康中心现状调研</p>
+    <p style="color:#8A8A8A;font-size:0.85rem;margin-top:8px;">数据来源：上海市统计局2025年公报 · 《中国心血管健康与疾病报告2024》· 上海心康中心现状调研</p>
 
 
     <div class="stat-grid">
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);">
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;">
         <div class="num red">5.1亿</div>
         <div class="label">中国心血管病患者</div>
-        <div class="detail" style="color:rgba(245,240,232,0.45);">《中国心血管健康与疾病报告2023》</div>
+        <div class="detail" style="color:#8A8A8A;">《中国心血管健康与疾病报告2023》</div>
       </div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);">
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;">
         <div class="num gold">1,442亿</div>
         <div class="label">康复医疗总市场（2025）</div>
-        <div class="detail" style="color:rgba(245,240,232,0.45);">年复合增长率18%</div>
+        <div class="detail" style="color:#8A8A8A;">年复合增长率18%</div>
       </div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);">
-        <div class="num" style="color:var(--paper);">162亿</div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;">
+        <div class="num" style="color:#1A1A1A;">162亿</div>
         <div class="label">心脏康复市场（2025）</div>
-        <div class="detail" style="color:rgba(245,240,232,0.45);">预计2030年超400亿，CAGR 25.7%</div>
+        <div class="detail" style="color:#8A8A8A;">预计2030年超400亿，CAGR 25.7%</div>
       </div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);">
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;">
         <div class="num" style="color:var(--orange);">260万</div>
         <div class="label">中国PCI年手术量（2025）</div>
-        <div class="detail" style="color:rgba(245,240,232,0.45);">每台PCI术后均有康复需求</div>
+        <div class="detail" style="color:#8A8A8A;">每台PCI术后均有康复需求</div>
       </div>
     </div>
 
-    <h3 style="color:var(--gold-bright);">上海市——中国心脏康复的制高点</h3>
+    <h3 style="color:#A67C00;">上海市——中国心脏康复的制高点</h3>
     <table class="data-table" style="font-size:0.9rem;">
-      <tr><th style="background:rgba(0,0,0,0.2);color:var(--paper);">指标</th><th style="background:rgba(0,0,0,0.2);color:var(--paper);">全国目标</th><th style="background:rgba(0,0,0,0.2);color:var(--paper);">上海目标</th><th style="background:rgba(0,0,0,0.2);color:var(--paper);">差距</th></tr>
-      <tr style="background:rgba(245,240,232,0.05);"><td>心脑血管死亡率目标（/10万）</td><td>≤190.7</td><td><strong>≤160</strong></td><td>上海更严</td></tr>
-      <tr style="background:rgba(245,240,232,0.05);"><td>高血压规范管理率</td><td>≥70%</td><td><strong>≥90%</strong></td><td>上海高出20pct</td></tr>
-      <tr style="background:rgba(245,240,232,0.05);"><td>治疗控制率</td><td>未设</td><td><strong>≥45%</strong></td><td>上海独有指标</td></tr>
-      <tr style="background:rgba(245,240,232,0.05);"><td>康复服务网络</td><td>鼓励/探索</td><td><strong>全覆盖</strong></td><td>上海强制要求</td></tr>
-      <tr style="background:rgba(245,240,232,0.05);"><td>65岁以上人口占比</td><td>~15.4%</td><td><strong>~28.8%</strong></td><td>上海老龄化更严重</td></tr>
+      <tr><th style="background:#F5EBE0;color:#1A1A1A;">指标</th><th style="background:#F5EBE0;color:#1A1A1A;">全国目标</th><th style="background:#F5EBE0;color:#1A1A1A;">上海目标</th><th style="background:#F5EBE0;color:#1A1A1A;">差距</th></tr>
+      <tr style="background:#FFFFFF;"><td>心脑血管死亡率目标（/10万）</td><td>≤190.7</td><td><strong>≤160</strong></td><td>上海更严</td></tr>
+      <tr style="background:#FFFFFF;"><td>高血压规范管理率</td><td>≥70%</td><td><strong>≥90%</strong></td><td>上海高出20pct</td></tr>
+      <tr style="background:#FFFFFF;"><td>治疗控制率</td><td>未设</td><td><strong>≥45%</strong></td><td>上海独有指标</td></tr>
+      <tr style="background:#FFFFFF;"><td>康复服务网络</td><td>鼓励/探索</td><td><strong>全覆盖</strong></td><td>上海强制要求</td></tr>
+      <tr style="background:#FFFFFF;"><td>65岁以上人口占比</td><td>~15.4%</td><td><strong>~28.8%</strong></td><td>上海老龄化更严重</td></tr>
     </table>
 
     <div class="hl-box gold-l">
@@ -2074,25 +2145,25 @@
     <p class="section-lead">国家明确要求建立心脏康复中心。这不是"可选项"，而是评审考核的"必答题"。</p>
 
     <div class="stat-grid stat-grid-2x2">
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);">
+      <div class="stat-card" style="background:#FFFFFF;">
         <div class="num red" style="color:var(--red) !important;">Ⅰ类/A级</div>
-        <div class="label" style="color:var(--paper);">EECP推荐级别</div>
-        <div class="detail" style="color:rgba(245,240,232,0.45);">2026中国康复医学会共识</div>
+        <div class="label" style="color:#1A1A1A;">EECP推荐级别</div>
+        <div class="detail" style="color:#8A8A8A;">2026中国康复医学会共识</div>
       </div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);">
-        <div class="num gold" style="color:var(--gold-bright) !important;">认证必备</div>
-        <div class="label" style="color:var(--paper);">心脏康复中心认证</div>
-        <div class="detail" style="color:rgba(245,240,232,0.45);">中华医学会心血管病学分会</div>
+      <div class="stat-card" style="background:#FFFFFF;">
+        <div class="num gold" style="color:#A67C00 !important;">认证必备</div>
+        <div class="label" style="color:#1A1A1A;">心脏康复中心认证</div>
+        <div class="detail" style="color:#8A8A8A;">中华医学会心血管病学分会</div>
       </div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);">
-        <div class="num" style="color:var(--paper) !important;">三级分级</div>
-        <div class="label" style="color:var(--paper);">示范中心/单元/康复站</div>
-        <div class="detail" style="color:rgba(245,240,232,0.45);">从三甲到社区全覆盖</div>
+      <div class="stat-card" style="background:#FFFFFF;">
+        <div class="num" style="color:#1A1A1A !important;">三级分级</div>
+        <div class="label" style="color:#1A1A1A;">示范中心/单元/康复站</div>
+        <div class="detail" style="color:#8A8A8A;">从三甲到社区全覆盖</div>
       </div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);">
+      <div class="stat-card" style="background:#FFFFFF;">
         <div class="num" style="color:var(--orange) !important;">康复网络</div>
-        <div class="label" style="color:var(--paper);">全覆盖要求</div>
-        <div class="detail" style="color:rgba(245,240,232,0.45);">上海2026强制推进</div>
+        <div class="label" style="color:#1A1A1A;">全覆盖要求</div>
+        <div class="detail" style="color:#8A8A8A;">上海2026强制推进</div>
       </div>
     </div>
 
@@ -2159,6 +2230,202 @@
 
   <div class="hl-box gold-l">
     <strong>给经销商的策略：</strong>告诉主任不用一次性买齐。分三步走——基础设备先建中心，CPET扩展评估能力，EECP成为核心竞争力。每一步的逻辑清晰、预算可控、风险最低。
+  </div>
+</section>
+
+
+<!-- ===== 06A 平面布置方案 ===== -->
+<section class="section" id="center-layout">
+  <div class="section-num blue">Section 06A</div>
+  <div class="sec-badge director">🏛️ 院长汇报</div>
+
+  <h2>心脏康复中心 —— 平面布置方案</h2>
+  <p class="section-lead">评估 — 处方 — 治疗 — 复评动线闭环。约 400㎡ 参考方案，五大功能区协同布局；实际开间按现场条件调整。</p>
+
+  <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:18px;">
+<svg viewBox="0 0 1200 760" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="心脏康复中心平面布置图">
+    <defs>
+      <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#e06c42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <pattern id="hatch" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="12" stroke="#e3ddd0" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+
+    <!-- 6MWT lane -->
+    <rect x="70" y="70" width="1060" height="58" fill="#fbf6ea" stroke="#b99a4a" stroke-width="1.5"/>
+    <text x="86" y="92" font-size="14" fill="#7a6320" font-weight="600">六分钟步行试验（6MWT）直线走廊</text>
+    <text x="86" y="112" font-size="11.5" fill="#9a854f">直线 ≈ 30 m · 起终点标记 · 中途设座位与血压测量点</text>
+    <g font-size="11" fill="#8a7a52" text-anchor="middle">
+      <line x1="70" y1="118" x2="70" y2="128" stroke="#b99a4a"/><text x="70" y="145">0m</text>
+      <line x1="247" y1="118" x2="247" y2="128" stroke="#b99a4a"/><text x="247" y="145">5m</text>
+      <line x1="423" y1="118" x2="423" y2="128" stroke="#b99a4a"/><text x="423" y="145">10m</text>
+      <line x1="600" y1="118" x2="600" y2="128" stroke="#b99a4a"/><text x="600" y="145">15m</text>
+      <line x1="777" y1="118" x2="777" y2="128" stroke="#b99a4a"/><text x="777" y="145">20m</text>
+      <line x1="953" y1="118" x2="953" y2="128" stroke="#b99a4a"/><text x="953" y="145">25m</text>
+      <line x1="1130" y1="118" x2="1130" y2="128" stroke="#b99a4a"/><text x="1130" y="145">30m</text>
+    </g>
+
+    <!-- TOP rooms y=150..400 -->
+    <!-- T1 接待 -->
+    <rect x="70" y="150" width="250" height="250" fill="#f7f3e8" stroke="#b99a4a" stroke-width="1.5"/>
+    <text x="195" y="176" font-size="14" fill="#7a6320" font-weight="600" text-anchor="middle">接待 · 候诊 · 登记</text>
+    <g font-size="12.5" fill="#5c5140" text-anchor="middle">
+      <rect x="110" y="196" width="170" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="195" y="216">接待登记台</text>
+      <rect x="110" y="236" width="170" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="195" y="256">候诊等候区</text>
+      <rect x="110" y="276" width="170" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="195" y="296">患者建档 / 分诊</text>
+    </g>
+    <!-- T2 诊室 -->
+    <rect x="320" y="150" width="280" height="250" fill="#f7f3e8" stroke="#b99a4a" stroke-width="1.5"/>
+    <text x="460" y="176" font-size="14" fill="#7a6320" font-weight="600" text-anchor="middle">医生诊室 · 运动处方</text>
+    <g font-size="12.5" fill="#5c5140" text-anchor="middle">
+      <rect x="350" y="190" width="220" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="460" y="210">医生诊室 / 复诊</text>
+      <rect x="350" y="228" width="220" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="460" y="248">运动处方制定</text>
+      <rect x="350" y="266" width="220" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="460" y="286">心理测评 / 睡眠评估</text>
+      <rect x="350" y="304" width="220" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="460" y="324">健康教育 / 营养处方</text>
+    </g>
+    <!-- T3 CPET -->
+    <rect x="600" y="150" width="270" height="250" fill="#eaf1fb" stroke="#5576d1" stroke-width="1.5"/>
+    <text x="735" y="176" font-size="14" fill="#293f76" font-weight="600" text-anchor="middle">CPET 心肺运动试验室</text>
+    <g font-size="12.5" fill="#2f4573" text-anchor="middle">
+      <rect x="632" y="190" width="206" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="735" y="210">运动跑台 + 气体代谢分析</text>
+      <rect x="632" y="228" width="206" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="735" y="248">12 导联心电 / 血压监测</text>
+      <rect x="632" y="266" width="206" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="735" y="286">运动负荷分级试验</text>
+      <rect x="632" y="304" width="206" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="735" y="324">VO₂max / 无氧阈测定</text>
+    </g>
+    <!-- T4 功能检测 -->
+    <rect x="870" y="150" width="260" height="250" fill="#eaf1fb" stroke="#5576d1" stroke-width="1.5"/>
+    <text x="1000" y="176" font-size="14" fill="#293f76" font-weight="600" text-anchor="middle">功能检测室</text>
+    <g font-size="12" fill="#2f4573" text-anchor="middle">
+      <rect x="890" y="190" width="220" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="1000" y="210">无创血流动力检测系统</text>
+      <rect x="890" y="228" width="220" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="1000" y="248">动脉硬化 / 血管内皮检测</text>
+      <rect x="890" y="266" width="220" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="1000" y="286">静息心电 · 血压 · 血氧</text>
+      <rect x="890" y="304" width="220" height="30" rx="6" fill="#fff" stroke="#9db7e6"/><text x="1000" y="324">体适能 / 平衡功能评估</text>
+    </g>
+
+    <!-- CORRIDOR y=400..455 -->
+    <rect x="70" y="400" width="1060" height="55" fill="#f4f1ea" stroke="#c9c2b2" stroke-width="1"/>
+    <text x="86" y="420" font-size="11" fill="#8a8272">中央通道 · 护士站监护视线贯通</text>
+    <g font-size="12" fill="#41546b" text-anchor="middle">
+      <rect x="100" y="408" width="104" height="38" rx="6" fill="#fff" stroke="#d0453a"/><text x="152" y="432" fill="#b6382f" font-weight="600">AED</text>
+      <rect x="212" y="408" width="112" height="38" rx="6" fill="#fff" stroke="#d0453a"/><text x="268" y="432" fill="#b6382f">抢救车</text>
+      <rect x="332" y="405" width="230" height="44" rx="6" fill="#eef2f8" stroke="#293f76"/><text x="447" y="424" fill="#293f76" font-weight="600">护士站 · 中央心电监护</text>
+      <text x="447" y="440" font-size="10.5" fill="#5c6c82">遥测监护 · 全程可视</text>
+      <rect x="570" y="408" width="130" height="38" rx="6" fill="#fff" stroke="#c9c2b2"/><text x="635" y="432">供氧 / 吸引</text>
+      <rect x="708" y="408" width="130" height="38" rx="6" fill="#fff" stroke="#c9c2b2"/><text x="773" y="432">急救药品箱</text>
+    </g>
+
+    <!-- BOTTOM rooms y=455..690 -->
+    <!-- B1 EECP -->
+    <rect x="70" y="455" width="290" height="235" fill="#fdece7" stroke="#e06c42" stroke-width="2"/>
+    <text x="215" y="481" font-size="14" fill="#b6382f" font-weight="600" text-anchor="middle">EECP 体外反搏治疗区</text>
+    <g font-size="12" fill="#8c3b2e" text-anchor="middle">
+      <rect x="92" y="496" width="120" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="152" y="516">治疗床 01</text>
+      <rect x="218" y="496" width="120" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="278" y="516">治疗床 02</text>
+      <rect x="92" y="534" width="120" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="152" y="554">治疗床 03</text>
+      <rect x="218" y="534" width="120" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="278" y="554">治疗床 04</text>
+      <rect x="92" y="572" width="246" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="215" y="592">心电监护 · 呼叫系统 · 气囊主机</text>
+      <rect x="92" y="610" width="246" height="30" rx="6" fill="#fff" stroke="#e3a08e"/><text x="215" y="630">隔帘分区 · 私密安静 · 独立回路</text>
+    </g>
+    <!-- B2 有氧 -->
+    <rect x="360" y="455" width="280" height="235" fill="#eaf5ee" stroke="#3e8e5a" stroke-width="1.5"/>
+    <text x="500" y="481" font-size="14" fill="#2e5e3d" font-weight="600" text-anchor="middle">有氧运动训练区</text>
+    <g font-size="12.5" fill="#2f5c3e" text-anchor="middle">
+      <rect x="382" y="496" width="236" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="500" y="516">功率车 ×2（卧式 / 立式）</text>
+      <rect x="382" y="534" width="236" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="500" y="554">康复跑台 ×2</text>
+      <rect x="382" y="572" width="113" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="438" y="592">椭圆机</text>
+      <rect x="505" y="572" width="113" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="561" y="592">遥测心电</text>
+      <rect x="382" y="610" width="236" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="500" y="630">按运动处方分级训练</text>
+    </g>
+    <!-- B3 抗阻 -->
+    <rect x="640" y="455" width="260" height="235" fill="#eaf5ee" stroke="#3e8e5a" stroke-width="1.5"/>
+    <text x="770" y="481" font-size="14" fill="#2e5e3d" font-weight="600" text-anchor="middle">抗阻 · 柔韧训练区</text>
+    <g font-size="12" fill="#2f5c3e" text-anchor="middle">
+      <rect x="660" y="496" width="220" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="770" y="516">可调式抗阻训练器</text>
+      <rect x="660" y="534" width="220" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="770" y="554">哑铃 / 弹力带套装</text>
+      <rect x="660" y="572" width="220" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="770" y="592">平衡与柔韧训练</text>
+      <rect x="660" y="610" width="220" height="30" rx="6" fill="#fff" stroke="#8fc5a3"/><text x="770" y="630">呼吸功能训练器</text>
+    </g>
+    <!-- B4 辅助 -->
+    <rect x="900" y="455" width="230" height="235" fill="#f7f3e8" stroke="#b99a4a" stroke-width="1.5"/>
+    <text x="1015" y="481" font-size="14" fill="#7a6320" font-weight="600" text-anchor="middle">辅助用房</text>
+    <g font-size="12.5" fill="#5c5140" text-anchor="middle">
+      <rect x="918" y="496" width="194" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="1015" y="516">更衣室 / 储物柜</text>
+      <rect x="918" y="534" width="93" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="964" y="554">卫生间</text>
+      <rect x="1019" y="534" width="93" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="1065" y="554">备品间</text>
+      <rect x="918" y="572" width="194" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="1015" y="592">治疗准备 / 无菌存放</text>
+      <rect x="918" y="610" width="194" height="30" rx="6" fill="#fff" stroke="#cbb784"/><text x="1015" y="630">信息终端 / 数据管理</text>
+    </g>
+
+    <!-- Flow badges -->
+    <g font-size="12" fill="#fff" font-weight="700" text-anchor="middle">
+      <circle cx="312" cy="164" r="12" fill="#e06c42"/><text x="312" y="169">1</text>
+      <circle cx="592" cy="164" r="12" fill="#e06c42"/><text x="592" y="169">2</text>
+      <circle cx="862" cy="164" r="12" fill="#e06c42"/><text x="862" y="169">3</text>
+      <circle cx="1122" cy="428" r="12" fill="#e06c42"/><text x="1122" y="433">4</text>
+      <circle cx="352" cy="470" r="12" fill="#e06c42"/><text x="352" y="475">5</text>
+    </g>
+
+    <!-- Entrance / exit arrows -->
+    <line x1="30" y1="330" x2="66" y2="330" stroke="#e06c42" stroke-width="2.5" marker-end="url(#arw)"/>
+    <text x="30" y="318" font-size="11.5" fill="#b6382f">入口</text>
+    <line x1="1015" y1="692" x2="1015" y2="726" stroke="#e06c42" stroke-width="2.5" marker-end="url(#arw)"/>
+    <text x="1024" y="722" font-size="11.5" fill="#b6382f">出口</text>
+
+    <!-- Scale bar -->
+    <g font-size="11" fill="#6b7785">
+      <line x1="70" y1="744" x2="270" y2="744" stroke="#6b7785" stroke-width="2"/>
+      <line x1="70" y1="739" x2="70" y2="749" stroke="#6b7785"/><line x1="170" y1="739" x2="170" y2="749" stroke="#6b7785"/><line x1="270" y1="739" x2="270" y2="749" stroke="#6b7785"/>
+      <text x="170" y="740" text-anchor="middle" fill="#fff" font-size="10"> </text>
+      <text x="286" y="748">0 — 5 m（示意）</text>
+    </g>
+  </svg>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.82rem;color:var(--ink3);margin-bottom:28px;">
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#eaf1fb;border:1.5px solid #5576d1;margin-right:6px;"></span>功能评估区</span>
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#eaf5ee;border:1.5px solid #3e8e5a;margin-right:6px;"></span>运动治疗训练区</span>
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#fdece7;border:1.5px solid #e06c42;margin-right:6px;"></span>EECP 体外反搏治疗区</span>
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#f7f3e8;border:1.5px solid #b99a4a;margin-right:6px;"></span>接诊 / 辅助用房</span>
+    <span><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#f4f1ea;border:1.5px solid #c9c2b2;margin-right:6px;"></span>公共通道 / 急救</span>
+    <span style="color:#b6382f;">① → ⑤ 为患者动线顺序</span>
+  </div>
+
+  <h3>各区设备配置</h3>
+  <div class="card-grid card-grid-2x2">
+    <div class="card blue-t">
+      <h4>📊 功能评估区（蓝）</h4>
+      <p>CPET 心肺运动试验（跑台+气体代谢分析、VO₂max/无氧阈）、6MWT 直线走廊约 30m、无创血流动力检测系统、动脉硬化与血管内皮检测、体适能与平衡评估。</p>
+    </div>
+    <div class="card green-t">
+      <h4>🏋️ 运动治疗训练区（绿）</h4>
+      <p>功率车 ×2（卧式/立式）、康复跑台 ×2、椭圆机、可调式抗阻训练器、哑铃弹力带、平衡柔韧训练、呼吸功能训练器；遥测心电监护全覆盖。</p>
+    </div>
+    <div class="card orange-t">
+      <h4>💓 EECP 体外反搏治疗区（橙红）</h4>
+      <p>气囊式体外反搏治疗床 ×4（参考）、独立气囊主机与回路、每床心电监护与呼叫系统、隔帘分床私密安静；紧邻护士站，AED / 抢救车 5m 内可达。</p>
+    </div>
+    <div class="card">
+      <h4>🏥 接诊与辅助用房（米黄）</h4>
+      <p>接待建档、医生诊室与运动处方、心理测评与健康教育；中央通道设 AED、抢救车、供氧吸引、急救药品箱；更衣储物、卫生间、备品间与信息数据终端。</p>
+    </div>
+  </div>
+
+  <h3>设计要点与患者动线</h3>
+  <table class="data-table">
+    <tr><th style="width:26%;">要点</th><th>说明</th></tr>
+    <tr><td><strong>① → ⑤ 动线闭环</strong></td><td>接待建档 → 诊室评估与运动处方 → CPET / 6MWT / 无创血流动力检测 → 中央通道护士站复核 → 进入 EECP 治疗区或运动训练区，结束后原路复评离院。</td></tr>
+    <tr><td><strong>监护视线贯通</strong></td><td>护士站置于中央通道，可同时俯瞰评估区、有氧训练区与 EECP 治疗区；训练区遥测心电全覆盖，风险事件第一时间处置。</td></tr>
+    <tr><td><strong>EECP 区独立性</strong></td><td>反搏治疗需平卧约 1 小时，布置于相对安静一侧，隔帘分床、避免人流穿行；每床预留设备检修与气囊管路空间。</td></tr>
+    <tr><td><strong>6MWT 直线走廊</strong></td><td>贯穿全长约 30m，两端与中途设座位及血压测量点，兼作日常通行，不与急救通道冲突。</td></tr>
+    <tr><td><strong>感控与无障碍</strong></td><td>评估、治疗分区减少交叉；通道净宽满足无障碍与轮椅通行；AED 与抢救车沿通道布点，30 秒可取用。</td></tr>
+    <tr><td><strong>电气与数据</strong></td><td>治疗工位预留独立电源与接地；EECP 主机区考虑承重、噪声与散热；信息终端接入心脏康复管理系统，实现处方—训练—随访数据闭环。</td></tr>
+  </table>
+
+  <div class="hl-box gold-l" style="margin-top:26px;">
+    <strong>说明：</strong>本图为功能分区与设备布局的<strong>建议示意方案</strong>，非施工图。实际面积、开间、门洞与消防疏散须结合现场条件，并符合《综合医院建筑设计规范》及当地消防、感控要求后由专业设计单位深化。
   </div>
 </section>
 
@@ -3043,32 +3310,32 @@
     <p class="section-lead">2026版《中国心脏康复与二级预防指南》全面升级五大处方体系——这是心脏康复的"操作系统"。2026年5月28日共识进一步提出<strong>"5+1"</strong>概念：五大处方是软件，体外反搏（EECP）是硬件引擎，缺一不可。</p>
 
     <div class="card-grid card-grid-2x2" style="margin-bottom:28px;">
-      <div class="card" style="background:rgba(245,240,232,0.06);border-top-color:var(--red);">
-        <h4 style="color:var(--paper);">💊 处方一：药物处方</h4>
-        <p style="color:rgba(245,240,232,0.65);">优化药物治疗（OMT），控制症状、改善预后、减少MACE。确保患者在康复前已接受最佳药物治疗方案，康复期间动态调整。</p>
-        <div class="detail" style="color:rgba(245,240,232,0.4);margin-top:6px;">核心：冠心病→阿司匹林+他汀+ACEI/ARB+β阻滞剂 | 心衰→ARNI+β+MRA+SGLT-2i</div>
+      <div class="card" style="background:#FFFFFF;border-top-color:var(--red);">
+        <h4 style="color:#1A1A1A;">💊 处方一：药物处方</h4>
+        <p style="color:#5A5A5A;">优化药物治疗（OMT），控制症状、改善预后、减少MACE。确保患者在康复前已接受最佳药物治疗方案，康复期间动态调整。</p>
+        <div class="detail" style="color:#8A8A8A;margin-top:6px;">核心：冠心病→阿司匹林+他汀+ACEI/ARB+β阻滞剂 | 心衰→ARNI+β+MRA+SGLT-2i</div>
       </div>
-      <div class="card" style="background:rgba(245,240,232,0.06);border-top-color:var(--gold-bright);">
-        <h4 style="color:var(--paper);">🏃 处方二：运动处方</h4>
-        <p style="color:rgba(245,240,232,0.65);">FITT-VP范式：频率3~5次/周、强度40~80%HRR、时间20~60分钟、类型步行/踏车/抗阻、总量≥150分钟/周。</p>
-        <div class="detail" style="color:rgba(245,240,232,0.4);margin-top:6px;">EECP为运动处方"解封"心绞痛限制→让动不了的患者能安全运动</div>
+      <div class="card" style="background:#FFFFFF;border-top-color:#A67C00;">
+        <h4 style="color:#1A1A1A;">🏃 处方二：运动处方</h4>
+        <p style="color:#5A5A5A;">FITT-VP范式：频率3~5次/周、强度40~80%HRR、时间20~60分钟、类型步行/踏车/抗阻、总量≥150分钟/周。</p>
+        <div class="detail" style="color:#8A8A8A;margin-top:6px;">EECP为运动处方"解封"心绞痛限制→让动不了的患者能安全运动</div>
       </div>
-      <div class="card" style="background:rgba(245,240,232,0.06);border-top-color:var(--purple);">
-        <h4 style="color:var(--paper);">🥗 处方三：营养处方</h4>
-        <p style="color:rgba(245,240,232,0.65);">控制体重、优化血脂血糖、减少水钠潴留。DASH饮食/地中海饮食模式，心衰限钠<2g/天。</p>
-        <div class="detail" style="color:rgba(245,240,232,0.4);margin-top:6px;">营养处方优化→代谢改善→EECP疗效增强（血管内皮修复更高效）</div>
+      <div class="card" style="background:#FFFFFF;border-top-color:var(--purple);">
+        <h4 style="color:#1A1A1A;">🥗 处方三：营养处方</h4>
+        <p style="color:#5A5A5A;">控制体重、优化血脂血糖、减少水钠潴留。DASH饮食/地中海饮食模式，心衰限钠<2g/天。</p>
+        <div class="detail" style="color:#8A8A8A;margin-top:6px;">营养处方优化→代谢改善→EECP疗效增强（血管内皮修复更高效）</div>
       </div>
-      <div class="card" style="background:rgba(245,240,232,0.06);border-top-color:var(--orange);">
-        <h4 style="color:var(--paper);">🧠 处方四：心理处方</h4>
-        <p style="color:rgba(245,240,232,0.65);">PHQ-9/GAD-7筛查+认知行为治疗(CBT)/正念减压(MBSR)。抑郁使心血管事件风险增加的效应不低于高血脂。</p>
-        <div class="detail" style="color:rgba(245,240,232,0.4);margin-top:6px;">心理支持→治疗依从性提高→EECP 35次疗程完成率从60%→85%+</div>
+      <div class="card" style="background:#FFFFFF;border-top-color:var(--orange);">
+        <h4 style="color:#1A1A1A;">🧠 处方四：心理处方</h4>
+        <p style="color:#5A5A5A;">PHQ-9/GAD-7筛查+认知行为治疗(CBT)/正念减压(MBSR)。抑郁使心血管事件风险增加的效应不低于高血脂。</p>
+        <div class="detail" style="color:#8A8A8A;margin-top:6px;">心理支持→治疗依从性提高→EECP 35次疗程完成率从60%→85%+</div>
       </div>
     </div>
 
-    <div class="card" style="background:rgba(245,240,232,0.06);border-top-color:var(--green);max-width:100%;margin:0 auto 20px;">
-      <h4 style="color:var(--paper);text-align:center;">🚭 处方五：戒烟处方</h4>
-      <p style="color:rgba(245,240,232,0.65);text-align:center;">5A法（Ask/Advise/Assess/Assist/Arrange）+药物辅助（伐尼克兰/NRT/安非他酮）。戒烟后1年内心血管风险降低约50%——是所有处方中"投入产出比"最高的单项干预。</p>
-      <div class="detail" style="color:rgba(245,240,232,0.4);margin-top:6px;text-align:center;">EECP期间同步戒烟→内皮修复+戒烟协同→MACE降低最大化的"组合拳"</div>
+    <div class="card" style="background:#FFFFFF;border-top-color:var(--green);max-width:100%;margin:0 auto 20px;">
+      <h4 style="color:#1A1A1A;text-align:center;">🚭 处方五：戒烟处方</h4>
+      <p style="color:#5A5A5A;text-align:center;">5A法（Ask/Advise/Assess/Assist/Arrange）+药物辅助（伐尼克兰/NRT/安非他酮）。戒烟后1年内心血管风险降低约50%——是所有处方中"投入产出比"最高的单项干预。</p>
+      <div class="detail" style="color:#8A8A8A;margin-top:6px;text-align:center;">EECP期间同步戒烟→内皮修复+戒烟协同→MACE降低最大化的"组合拳"</div>
     </div>
 
     <div class="hl-box gold-l">
@@ -3099,21 +3366,21 @@
 
     <h3>联合治疗时间轴（标准流程）</h3>
     <div class="card-grid card-grid-2x2">
-      <div class="card" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">📅 第1周</h4>
-        <p style="color:rgba(245,240,232,0.55);">完成五大处方全面评估 → 开始EECP（每天1次，60分钟）→ 运动处方：低强度步行（每次EECP后10-15分钟，RPE 11-12）</p>
+      <div class="card" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">📅 第1周</h4>
+        <p style="color:#8A8A8A;">完成五大处方全面评估 → 开始EECP（每天1次，60分钟）→ 运动处方：低强度步行（每次EECP后10-15分钟，RPE 11-12）</p>
       </div>
-      <div class="card gold-t" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">📅 第2~3周</h4>
-        <p style="color:rgba(245,240,232,0.55);">EECP继续同步进行 → 运动处方：步行延长至20-30分钟（RPE 12-13）→ 营养处方开始执行 → 心理处方复评</p>
+      <div class="card gold-t" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">📅 第2~3周</h4>
+        <p style="color:#8A8A8A;">EECP继续同步进行 → 运动处方：步行延长至20-30分钟（RPE 12-13）→ 营养处方开始执行 → 心理处方复评</p>
       </div>
-      <div class="card purple-t" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">📅 第4~5周（EECP完成）</h4>
-        <p style="color:rgba(245,240,232,0.55);">EECP最后一次治疗 → 评估心绞痛CCS分级改善 → 运动处方进阶至靶强度 → 五大处方全面复评</p>
+      <div class="card purple-t" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">📅 第4~5周（EECP完成）</h4>
+        <p style="color:#8A8A8A;">EECP最后一次治疗 → 评估心绞痛CCS分级改善 → 运动处方进阶至靶强度 → 五大处方全面复评</p>
       </div>
-      <div class="card orange-t" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">📅 第6~12周（EECP后巩固）</h4>
-        <p style="color:rgba(245,240,232,0.55);">纯运动康复（II期），2-3次/周 → 五大处方持续跟进 → 12周末CPET/6MWT复评 → 制定III期居家方案</p>
+      <div class="card orange-t" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">📅 第6~12周（EECP后巩固）</h4>
+        <p style="color:#8A8A8A;">纯运动康复（II期），2-3次/周 → 五大处方持续跟进 → 12周末CPET/6MWT复评 → 制定III期居家方案</p>
       </div>
     </div>
 
@@ -3145,27 +3412,33 @@
       <div class="tl-item"><div class="tl-year" style="color:var(--ink4);">2012-2019</div><div class="tl-content"><span class="level level-iib">Ⅱb类 · B级</span><p>ACC/AHA 2012、ESC 2013、ESC 2019连续三版维持Ⅱb/B。临床数据持续积累但推荐等级未突破。</p></div></div>
       <div class="tl-item"><div class="tl-year" style="color:var(--purple);">2024</div><div class="tl-content"><span class="level level-i">推向Ⅰ类适应证</span><p>中国质控共识将适应证推荐升至Ⅰ类。国际EECP协作组发布Wiley全文更新版共识，纳入五大处方整合方案。</p></div></div>
       <div class="tl-item"><div class="tl-year red">2026.5.28</div><div class="tl-content" style="border-left:4px solid var(--red);"><span class="level level-milestone">⭐ Ⅰ类 · A级证据 · 强推荐</span><p><strong>里程碑共识！</strong>中国康复医学会发布。通讯作者：赵明明、龚卫俊、孟晓萍、丁荣晶、胡大一。覆盖冠心病+慢性心衰两大适应证。五大核心价值首次系统阐述。</p></div></div>
+      <div class="tl-item"><div class="tl-year red">2026.10</div><div class="tl-content" style="border-left:4px solid var(--red);"><span class="level level-milestone">⭐ 高龄人群 1A 级 · 20条推荐</span><p><strong>高龄老年共识首发！</strong>《高龄老年人体外反搏临床应用专家共识（2026版）》发表于《中华老年医学杂志》2026,45(10):1192-1205。由中华医学会老年医学分会等四家机构联合制定，国际指南注册（PREPARE-2025CN1863），采用 GRADE 分级。首次明确 ≥80 岁高龄人群规范：<strong>冠心病、慢性心衰、缺血性脑血管病、轻度认知障碍均为 1A 推荐</strong>。经销商话术弹药："80岁以上也能做、有专门共识、1A级推荐"。</p></div></div>
     </div>
 
     <div class="hl-box red-l">
       <strong>给经销商的关键话术：</strong>"主任，如果您还在用'ACC/AHA只是Ⅱb推荐'来质疑EECP——您用的资料至少落后了2周。2026年5月28日，中国康复医学会已经把EECP推荐升级到了Ⅰ类/A级。这是中国自己的指南，比国际指南更贴近中国临床实践。"
     </div>
 
-    <h4 style="color:var(--gold-bright);margin-top:36px;">14部国际指南/共识推荐EECP</h4>
+    <h4 style="color:#A67C00;margin-top:36px;">13部指南/共识推荐EECP —— 完整名称与出处</h4>
     <table class="data-table" style="font-size:0.87rem;">
-      <tr><th style="background:rgba(0,0,0,0.2);color:var(--paper);">指南/共识</th><th style="background:rgba(0,0,0,0.2);color:var(--paper);">年份</th><th style="background:rgba(0,0,0,0.2);color:var(--paper);">推荐级别</th><th style="background:rgba(0,0,0,0.2);color:var(--paper);">证据等级</th></tr>
-      <tr><td>ACC/AHA稳定性心绞痛指南</td><td>2002</td><td>Ⅱb类</td><td>B</td></tr>
-      <tr><td>ACC/AHA稳定性缺血性心脏病指南</td><td>2012</td><td>Ⅱb类</td><td>B</td></tr>
-      <tr><td>ESC稳定性冠心病指南</td><td>2013</td><td>Ⅱb类</td><td>B</td></tr>
-      <tr><td>ESC慢性冠脉综合征指南</td><td>2019</td><td>Ⅱb类</td><td>B</td></tr>
-      <tr><td>中国EECP临床应用共识</td><td>2011</td><td>推荐</td><td>—</td></tr>
-      <tr><td>国际EECP专家共识</td><td>2013</td><td>推荐</td><td>—</td></tr>
-      <tr><td>老年人EECP中国共识</td><td>2019</td><td>推荐</td><td>—</td></tr>
-      <tr><td>中国EECP质控共识</td><td>2024</td><td>推荐（Ⅰ类适应证）</td><td>—</td></tr>
-      <tr><td>国际EECP共识（更新版）</td><td>2024</td><td>Wiley全文发表</td><td>—</td></tr>
-      <tr><td>EECP治疗脑血管病建议</td><td>2025</td><td>推荐</td><td>—</td></tr>
-      <tr class="hl-row"><td><strong>⭐ 中国康复医学会EECP共识</strong></td><td><strong>2026</strong></td><td><strong>Ⅰ类</strong></td><td><strong>A级</strong></td></tr>
+      <tr><th style="background:#F5EBE0;color:#1A1A1A;">指南 / 共识（全称）</th><th style="background:#F5EBE0;color:#1A1A1A;">年份</th><th style="background:#F5EBE0;color:#1A1A1A;">推荐级别</th><th style="background:#F5EBE0;color:#1A1A1A;">出处</th></tr>
+      <tr><td>ACC/AHA 稳定性心绞痛指南</td><td>2002</td><td>Ⅱb类</td><td>JACC</td></tr>
+      <tr><td>ACC/AHA 稳定性缺血性心脏病指南</td><td>2012</td><td>Ⅱb类</td><td>JACC</td></tr>
+      <tr><td>ESC 稳定性冠心病指南</td><td>2013</td><td>Ⅱb类</td><td>Eur Heart J</td></tr>
+      <tr><td>ESC 慢性冠脉综合征指南</td><td>2019</td><td>Ⅱb类</td><td>Eur Heart J</td></tr>
+      <tr><td><strong>中国体外反搏临床应用专家共识（2011）</strong></td><td>2011</td><td>推荐</td><td>人民卫生出版社</td></tr>
+      <tr><td><strong>心血管疾病康复处方——增强型体外反搏应用国际专家共识</strong></td><td>2014</td><td>推荐</td><td>中华内科杂志</td></tr>
+      <tr><td><strong>老年人体外反搏临床应用中国专家共识（2019）</strong></td><td>2019</td><td>推荐</td><td>中华老年医学杂志 2019,38(9):953-961</td></tr>
+      <tr><td><strong>慢性冠状动脉综合征增强型体外反搏治疗中国专家共识</strong></td><td>2022</td><td>推荐</td><td>中国介入心脏病学杂志 2022,30(2):81-87</td></tr>
+      <tr><td><strong>增强型体外反搏质量控制管理与临床疗效评估中国专家共识</strong></td><td>2024</td><td>Ⅰ类适应证</td><td>临床心血管病杂志 2024,40(10):775-784</td></tr>
+      <tr><td>国际体外反搏专家共识（更新版）</td><td>2024</td><td>Wiley 全文发表</td><td>Aging Medicine</td></tr>
+      <tr><td><strong>增强型体外反搏治疗缺血性脑血管病中国专家建议（2025版）</strong></td><td>2025</td><td>推荐</td><td>中国神经精神疾病杂志 2025,51(10):577-587</td></tr>
+      <tr class="hl-row"><td><strong>⭐ 中国康复医学会体外反搏专家共识</strong></td><td><strong>2026.5</strong></td><td><strong>Ⅰ类</strong></td><td><strong>A级证据</strong></td></tr>
+      <tr class="hl-row"><td><strong>⭐ 高龄老年人体外反搏临床应用专家共识（2026版）</strong></td><td><strong>2026.10</strong></td><td><strong>1A（20条推荐）</strong></td><td><strong>中华老年医学杂志 2026,45(10):1192-1205</strong></td></tr>
     </table>
+    <div class="hl-box red-l" style="margin-top:20px;">
+      <strong>经销商引用规范：</strong>对主任讲循证时，报<strong>文件全称 + 年份 + 出处</strong>，不要只说"有个共识"。特别是两份 2026 新共识——<strong>5月中国康复医学会共识（Ⅰ类/A级，覆盖冠心病+心衰）</strong>与<strong>10月高龄老年共识（1A，覆盖≥80岁、脑血管病、认知障碍）</strong>——是今年最有说服力的两张牌。高龄共识由中华医学会老年医学分会等四家机构联合制定，GRADE 分级，在国际实践指南注册平台注册（PREPARE-2025CN1863）。
+    </div>
   </div>
 </section>
 
@@ -3194,7 +3467,12 @@
     <tr class="hl-row"><td><strong>ACS心脏康复 (2026)</strong></td><td>n=798 回顾对照</td><td>EECP组MACE 7.9% vs 对照19.9% (HR 0.81)</td><td>Front Cardiovasc Med 2026</td></tr>
     <tr class="hl-row"><td><strong>CSWT+EECP联合 (2026)</strong></td><td>RCT n=259 4组对照</td><td>联合组MACE仅6.2% vs 药物组38.5% (p&lt;0.001)</td><td>Int J Cardiol 2026</td></tr>
     <tr><td><strong>EECP老年ISH (2026)</strong></td><td>前瞻性</td><td>改善中心及外周血管顺应性，降低脉压差</td><td>Pak J Pharm Sci 2026</td></tr>
+    <tr class="hl-row"><td><strong>缺血性卒中EECP Meta分析 (2026)</strong></td><td>系统评价/Meta，15项研究 n=506</td><td>日常生活能力 BI↑23.53、残疾程度 mRS↓1.88、神经功能 NIHSS↓5.42（均 p&lt;0.01）；脑血流改善趋势但未达统计学显著（保守模型 p=0.1485）</td><td>Fatima HE, Cheng YJ, Chou LW. QJM 2026,119(5):367-376</td></tr>
+    <tr class="hl-row"><td><strong>脑梗死重度运动障碍EECP (2026)</strong></td><td>RCT，n=100（上海）</td><td>EECP联合康复12周，FMA运动功能、FAC步行、Berg平衡、MBI日常生活能力及颈内动脉血流动力学均改善</td><td>吕丹丹,吴季春,周钰珉,沈玉芹. 同济大学学报(医学版) 2026,47(3):424-432</td></tr>
   </table>
+  <div class="hl-box" style="margin-top:18px;">
+    <strong>经销商使用提示：</strong>卒中 Meta 分析有一句必须如实说——<strong>脑血流（CBF）在保守统计模型下未达显著</strong>。对懂行的主任主动讲出来，反而能建立信任：功能结局（BI/mRS/NIHSS）改善是确定的，脑血流证据仍在积累。上海本地 RCT（同济大学周浦医院等，n=100）是"上海版"独有的近距离证据，适合本地客户。
+  </div>
 </section>
 
 <!-- ===== 13 ===== -->
@@ -3207,25 +3485,25 @@
     <p class="section-lead">2026里程碑共识首次系统定义EECP的五维治疗价值 —— 一机覆盖心脏康复全链条。</p>
 
     <div class="card-grid">
-      <div class="card" style="background:rgba(245,240,232,0.06);color:var(--paper);border-top-color:var(--red);">
-        <h4 style="color:var(--paper);">🫀 改善心肌灌注</h4>
-        <p style="color:rgba(245,240,232,0.65);">舒张期冠脉灌注压显著升高→缺血区血流恢复。治疗后即刻SPECT可观测到灌注改善。这是EECP最直接、最可量化的价值。</p>
+      <div class="card" style="background:#FFFFFF;color:#1A1A1A;border-top-color:var(--red);">
+        <h4 style="color:#1A1A1A;">🫀 改善心肌灌注</h4>
+        <p style="color:#5A5A5A;">舒张期冠脉灌注压显著升高→缺血区血流恢复。治疗后即刻SPECT可观测到灌注改善。这是EECP最直接、最可量化的价值。</p>
       </div>
-      <div class="card" style="background:rgba(245,240,232,0.06);color:var(--paper);border-top-color:var(--gold-bright);">
-        <h4 style="color:var(--paper);">🔀 促进侧支循环</h4>
-        <p style="color:rgba(245,240,232,0.65);">持续剪切力刺激→VEGF/NO释放→微血管新生。这是疗效能持续2-3年的基础——EECP不只是"缓解"，它在"重建"。</p>
+      <div class="card" style="background:#FFFFFF;color:#1A1A1A;border-top-color:#A67C00;">
+        <h4 style="color:#1A1A1A;">🔀 促进侧支循环</h4>
+        <p style="color:#5A5A5A;">持续剪切力刺激→VEGF/NO释放→微血管新生。这是疗效能持续2-3年的基础——EECP不只是"缓解"，它在"重建"。</p>
       </div>
-      <div class="card" style="background:rgba(245,240,232,0.06);color:var(--paper);border-top-color:var(--purple);">
-        <h4 style="color:var(--paper);">🩸 修复血管内皮</h4>
-        <p style="color:rgba(245,240,232,0.65);">NO生物利用度↑，ET-1↓→内皮功能改善。血管内皮是动脉粥样硬化的起点——修复内皮等于从根源上延缓疾病。</p>
+      <div class="card" style="background:#FFFFFF;color:#1A1A1A;border-top-color:var(--purple);">
+        <h4 style="color:#1A1A1A;">🩸 修复血管内皮</h4>
+        <p style="color:#5A5A5A;">NO生物利用度↑，ET-1↓→内皮功能改善。血管内皮是动脉粥样硬化的起点——修复内皮等于从根源上延缓疾病。</p>
       </div>
-      <div class="card" style="background:rgba(245,240,232,0.06);color:var(--paper);border-top-color:var(--orange);">
-        <h4 style="color:var(--paper);">🏃 提升运动耐量</h4>
-        <p style="color:rgba(245,240,232,0.65);">6MWT改善50-80m，峰值VO₂提升3-5 ml/kg/min。EECP为运动康复"解封"心绞痛限制——让动不了的患者能动起来。</p>
+      <div class="card" style="background:#FFFFFF;color:#1A1A1A;border-top-color:var(--orange);">
+        <h4 style="color:#1A1A1A;">🏃 提升运动耐量</h4>
+        <p style="color:#5A5A5A;">6MWT改善50-80m，峰值VO₂提升3-5 ml/kg/min。EECP为运动康复"解封"心绞痛限制——让动不了的患者能动起来。</p>
       </div>
-      <div class="card" style="background:rgba(245,240,232,0.06);color:var(--paper);border-top-color:var(--green);">
-        <h4 style="color:var(--paper);">🛡️ 降低MACE复发</h4>
-        <p style="color:rgba(245,240,232,0.65);">MACE从19.9%降至7.9%（HR 0.81）。减少复发心绞痛和再次血运重建——这是医院和医保最关心的硬终点。</p>
+      <div class="card" style="background:#FFFFFF;color:#1A1A1A;border-top-color:var(--green);">
+        <h4 style="color:#1A1A1A;">🛡️ 降低MACE复发</h4>
+        <p style="color:#5A5A5A;">MACE从19.9%降至7.9%（HR 0.81）。减少复发心绞痛和再次血运重建——这是医院和医保最关心的硬终点。</p>
       </div>
     </div>
 
@@ -3245,9 +3523,9 @@
     <p class="section-lead">清楚知道"给谁做、不给谁做、在哪做"，是经销商专业度的试金石。</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:28px 0;">
-      <div style="background:rgba(245,240,232,0.08);padding:28px;border-radius:8px;border-top:3px solid var(--green);">
-        <h4 style="color:var(--paper);margin-bottom:14px;">✅ EECP 适应证（2026共识）</h4>
-        <ul style="color:rgba(245,240,232,0.75);font-size:0.9rem;line-height:2;list-style:none;">
+      <div style="background:#FFFFFF;padding:28px;border-radius:8px;border-top:3px solid var(--green);">
+        <h4 style="color:#1A1A1A;margin-bottom:14px;">✅ EECP 适应证（2026共识）</h4>
+        <ul style="color:#5A5A5A;font-size:0.9rem;line-height:2;list-style:none;">
           <li>✓ 慢性稳定性心绞痛（CCS I-IV级）</li>
           <li>✓ 急性心肌梗死后（稳定期）</li>
           <li>✓ PCI术后 / CABG术后康复</li>
@@ -3258,9 +3536,9 @@
           <li>✓ 老年单纯收缩期高血压</li>
         </ul>
       </div>
-      <div style="background:rgba(245,240,232,0.08);padding:28px;border-radius:8px;border-top:3px solid var(--red);">
-        <h4 style="color:var(--paper);margin-bottom:14px;">⛔ EECP 禁忌证</h4>
-        <ul style="color:rgba(245,240,232,0.75);font-size:0.9rem;line-height:2;list-style:none;">
+      <div style="background:#FFFFFF;padding:28px;border-radius:8px;border-top:3px solid var(--red);">
+        <h4 style="color:#1A1A1A;margin-bottom:14px;">⛔ EECP 禁忌证</h4>
+        <ul style="color:#5A5A5A;font-size:0.9rem;line-height:2;list-style:none;">
           <li>✗ 中重度主动脉瓣关闭不全</li>
           <li>✗ 主动脉夹层 / 主动脉瘤</li>
           <li>✗ 活动性出血或出血倾向</li>
@@ -3273,18 +3551,18 @@
       </div>
     </div>
 
-    <h4 style="color:var(--gold-bright);margin-top:20px;">🏥 适用科室一览</h4>
+    <h4 style="color:#A67C00;margin-top:20px;">🏥 适用科室一览</h4>
     <div class="stat-grid">
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">心内科（核心）</div><div class="detail" style="color:rgba(245,240,232,0.5);">PCI术后/心绞痛/心衰</div></div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">心脏康复中心</div><div class="detail" style="color:rgba(245,240,232,0.5);">I/II/III期康复核心设备</div></div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">老年科 / 干部病房</div><div class="detail" style="color:rgba(245,240,232,0.5);">老年多病共存、ISH</div></div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">神经内科</div><div class="detail" style="color:rgba(245,240,232,0.5);">缺血性脑血管病/TIA</div></div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">康复医学科</div><div class="detail" style="color:rgba(245,240,232,0.5);">综合康复、运动耐量提升</div></div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">男科</div><div class="detail" style="color:rgba(245,240,232,0.5);">血管性ED、循环改善</div></div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">眼科</div><div class="detail" style="color:rgba(245,240,232,0.5);">缺血性视神经病变</div></div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">体育/运动医学</div><div class="detail" style="color:rgba(245,240,232,0.5);">运动恢复、心血管健康</div></div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">部队/公安系统</div><div class="detail" style="color:rgba(245,240,232,0.5);">职业健康管理</div></div>
-      <div class="stat-card" style="background:rgba(245,240,232,0.06);color:var(--paper);"><div class="label">社区卫生中心</div><div class="detail" style="color:rgba(245,240,232,0.5);">慢病管理、III期康复</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">心内科（核心）</div><div class="detail" style="color:#8A8A8A;">PCI术后/心绞痛/心衰</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">心脏康复中心</div><div class="detail" style="color:#8A8A8A;">I/II/III期康复核心设备</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">老年科 / 干部病房</div><div class="detail" style="color:#8A8A8A;">老年多病共存、ISH</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">神经内科</div><div class="detail" style="color:#8A8A8A;">缺血性脑血管病/TIA</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">康复医学科</div><div class="detail" style="color:#8A8A8A;">综合康复、运动耐量提升</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">男科</div><div class="detail" style="color:#8A8A8A;">血管性ED、循环改善</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">眼科</div><div class="detail" style="color:#8A8A8A;">缺血性视神经病变</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">体育/运动医学</div><div class="detail" style="color:#8A8A8A;">运动恢复、心血管健康</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">部队/公安系统</div><div class="detail" style="color:#8A8A8A;">职业健康管理</div></div>
+      <div class="stat-card" style="background:#FFFFFF;color:#1A1A1A;"><div class="label">社区卫生中心</div><div class="detail" style="color:#8A8A8A;">慢病管理、III期康复</div></div>
     </div>
   </div>
 </section>
@@ -3328,7 +3606,7 @@
     <div class="stat-grid stat-grid-2x2">
       <div class="stat-card"><div class="num red">260万</div><div class="label">中国PCI年手术量</div><div class="detail">每台术后均有康复需求</div></div>
       <div class="stat-card"><div class="num gold">Ⅰ类/A级</div><div class="label">冠心病EECP推荐级别</div><div class="detail">2026共识，覆盖PCI/CABG/心梗/心绞痛/非阻塞性CAD/慢血流</div></div>
-      <div class="stat-card"><div class="num" style="color:var(--paper) !important;">30-40%</div><div class="label">房颤合并冠心病比例</div><div class="detail">奥迈全系标配房颤模式专属优势</div></div>
+      <div class="stat-card"><div class="num" style="color:#1A1A1A !important;">30-40%</div><div class="label">房颤合并冠心病比例</div><div class="detail">奥迈全系标配房颤模式专属优势</div></div>
       <div class="stat-card"><div class="num" style="color:var(--orange) !important;">7.9%</div><div class="label">EECP组MACE发生率</div><div class="detail">vs对照组19.9%，相对风险↓60%（ACS康复2026）</div></div>
     </div>
 
@@ -3357,7 +3635,7 @@
     <p class="section-lead">国家级重点亚专科方向。建心脏康复中心，EECP是性价比最高、风险最低、回报最快的起步设备。</p>
 
     <div class="stat-grid stat-grid-2x2">
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">心肺康复</div><div class="label">国家级重点亚专科</div><div class="detail">国卫医发〔2021〕19号首次写入</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">心肺康复</div><div class="label">国家级重点亚专科</div><div class="detail">国卫医发〔2021〕19号首次写入</div></div>
       <div class="stat-card"><div class="num" style="color:var(--red) !important;">&lt;30%</div><div class="label">心脏康复实际参与率</div><div class="detail">3.5亿人从未接受心脏康复</div></div>
       <div class="stat-card"><div class="num" style="color:var(--purple) !important;">+35m</div><div class="label">EECP+运动联合6MWT</div><div class="detail">比单用运动额外改善35m</div></div>
       <div class="stat-card"><div class="num" style="color:var(--red) !important;">全覆盖</div><div class="label">上海康复网络要求</div><div class="detail">2026卫健委强制推进</div></div>
@@ -3388,9 +3666,9 @@
     <p class="section-lead">老年人通常5-10种药物联用，药物相互作用风险高。EECP是纯物理治疗——零药物冲突，这是老年科最核心的价值。</p>
 
     <div class="stat-grid stat-grid-2x2">
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">28.8%</div><div class="label">上海65+人口占比</div><div class="detail">全国15.4%，老龄化最重城市</div></div>
-      <div class="stat-card"><div class="num red">2019</div><div class="label">老年EECP共识发布</div><div class="detail">中华医学会老年医学分会</div></div>
-      <div class="stat-card"><div class="num" style="color:var(--paper) !important;">5-10种</div><div class="label">老年患者平均用药</div><div class="detail">EECP零药物干扰</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">28.8%</div><div class="label">上海65+人口占比</div><div class="detail">全国15.4%，老龄化最重城市</div></div>
+      <div class="stat-card"><div class="num red">1A级</div><div class="label">高龄老年EECP共识（2026版）</div><div class="detail">中华老年医学杂志 45(10)，≥80岁人群</div></div>
+      <div class="stat-card"><div class="num" style="color:#1A1A1A !important;">5-10种</div><div class="label">老年患者平均用药</div><div class="detail">EECP零药物干扰</div></div>
       <div class="stat-card"><div class="num" style="color:var(--orange) !important;">ISH</div><div class="label">老年收缩期高血压</div><div class="detail">2026 Pak J Pharm Sci EECP改善血管顺应性</div></div>
     </div>
 
@@ -3403,7 +3681,10 @@
     </table>
 
     <div class="hl-box gold-l">
-      <strong>科室切入话术：</strong>"老年患者多药联用，最怕药物相互作用。EECP是纯物理治疗——不吃药、不打针、不开刀。2019年中华医学会专门发布了老年EECP共识，安全性已经有专门论证。"
+      <strong>科室切入话术：</strong>"老年患者多药联用，最怕药物相互作用。EECP是纯物理治疗——不吃药、不打针、不开刀。今年10月刚发布的《高龄老年人体外反搏临床应用专家共识（2026版）》——中华医学会老年医学分会等四家机构联合制定，专门针对80岁以上人群，20条推荐意见，冠心病、心衰、脑血管病、认知障碍都是1A级。"
+    </div>
+    <div class="hl-box red-l" style="margin-top:18px;">
+      <strong>高龄患者异议处理：</strong>主任说"患者80多岁，做不了"——回："高龄共识给出的原则是'个体化、低起点、渐进式'：虚弱患者从 0.010~0.020 MPa 小压力起步，急性期压力参数更低；IEPR 注册研究中 ≥80 岁患者 76% 完成 35 小时疗程，皮肤损害和心衰发生率与年轻组无显著差异。年龄不是禁忌，规范评估后反而最适合——因为这些患者做不了运动康复、也经不起手术。"
     </div>
   </div>
 </section>
@@ -3418,7 +3699,7 @@
     <p class="section-lead">2025年首部EECP脑血管病专家建议发布——神经内科是EECP增长最快的新适应证市场。</p>
 
     <div class="stat-grid stat-grid-2x2">
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">2025</div><div class="label">首部脑血管病EECP建议</div><div class="detail">中国医师协会神经内科分会等发布</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">2025</div><div class="label">首部脑血管病EECP建议</div><div class="detail">中国医师协会神经内科分会等发布</div></div>
       <div class="stat-card"><div class="num" style="color:var(--purple) !important;">首发</div><div class="label">缺血性脑血管病适应症</div><div class="detail">卒中/TIA/脑动脉供血不足</div></div>
       <div class="stat-card"><div class="num" style="color:var(--ink2) !important;">脑灌注↑</div><div class="label">颈动脉+椎动脉血流</div><div class="detail">舒张期序贯加压→脑循环改善</div></div>
       <div class="stat-card"><div class="num" style="color:var(--red) !important;">新市场</div><div class="label">蓝海科室</div><div class="detail">竞品几乎未进入</div></div>
@@ -3449,8 +3730,8 @@
 
     <div class="stat-grid stat-grid-2x2">
       <div class="stat-card"><div class="num red">80%</div><div class="label">糖尿病患者死于CV事件</div><div class="detail">心血管并发症是首位死因</div></div>
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">微血管</div><div class="label">传统治疗的盲区</div><div class="detail">药物和介入主要针对大血管</div></div>
-      <div class="stat-card"><div class="num" style="color:var(--paper) !important;">eNOS/NO</div><div class="label">胰岛素信号通路改善</div><div class="detail">血流剪切力↑→代谢效应</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">微血管</div><div class="label">传统治疗的盲区</div><div class="detail">药物和介入主要针对大血管</div></div>
+      <div class="stat-card"><div class="num" style="color:#1A1A1A !important;">eNOS/NO</div><div class="label">胰岛素信号通路改善</div><div class="detail">血流剪切力↑→代谢效应</div></div>
       <div class="stat-card"><div class="num" style="color:var(--orange) !important;">SGLT-2i</div><div class="label">+EECP协同</div><div class="detail">药物+物理治疗双通路</div></div>
     </div>
 
@@ -3478,8 +3759,8 @@
 
     <div class="stat-grid stat-grid-2x2">
       <div class="stat-card"><div class="num red">50-70%</div><div class="label">ED为血管源性</div><div class="detail">与冠心病共享内皮损伤机制</div></div>
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">28-40%</div><div class="label">CAD合并ED比例</div><div class="detail">冠心病患者中ED高发</div></div>
-      <div class="stat-card"><div class="num" style="color:var(--paper) !important;">NO/eNOS↑</div><div class="label">EECP核心作用通路</div><div class="detail">剪切力→NO释放→血管舒张</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">28-40%</div><div class="label">CAD合并ED比例</div><div class="detail">冠心病患者中ED高发</div></div>
+      <div class="stat-card"><div class="num" style="color:#1A1A1A !important;">NO/eNOS↑</div><div class="label">EECP核心作用通路</div><div class="detail">剪切力→NO释放→血管舒张</div></div>
       <div class="stat-card"><div class="num" style="color:var(--orange) !important;">零药物</div><div class="label">纯物理治疗</div><div class="detail">无PDE5i药物相互干扰</div></div>
     </div>
 
@@ -3506,7 +3787,7 @@
     <p class="section-lead">视网膜是全身耗氧量最高的组织之一。多种眼科疾病本质上是"眼部血管缺血"——EECP通过改善颈动脉和眼动脉灌注提供全新治疗维度。</p>
 
     <div class="stat-grid stat-grid-2x2">
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">眼动脉</div><div class="label">颈内动脉第一分支</div><div class="detail">EECP改善颈动脉血流→直达眼部</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">眼动脉</div><div class="label">颈内动脉第一分支</div><div class="detail">EECP改善颈动脉血流→直达眼部</div></div>
       <div class="stat-card"><div class="num" style="color:var(--purple) !important;">缺血再灌注</div><div class="label">EECP核心机制</div><div class="detail">促进侧支循环→改善视网膜灌注</div></div>
       <div class="stat-card"><div class="num" style="color:var(--ink2) !important;">NAION</div><div class="label">非动脉炎性前部缺血性视神经病变</div><div class="detail">最常见急性视神经疾病之一，与血管灌注不足直接相关</div></div>
       <div class="stat-card"><div class="num" style="color:var(--red) !important;">新战场</div><div class="label">竞品完全空白</div><div class="detail">EECP在眼科几乎无人竞争</div></div>
@@ -3536,9 +3817,9 @@
     <p class="section-lead">EECP在运动医学中的应用基于两个核心机制：① 加速运动后代谢产物清除 + ② 促进微循环修复——本质上是一个"被动恢复加速器"。</p>
 
     <div class="stat-grid stat-grid-2x2">
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">血流剪切力↑</div><div class="label">促进NO释放</div><div class="detail">血管舒张→氧供增加→恢复加速</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">血流剪切力↑</div><div class="label">促进NO释放</div><div class="detail">血管舒张→氧供增加→恢复加速</div></div>
       <div class="stat-card"><div class="num" style="color:var(--purple) !important;">乳酸清除</div><div class="label">代谢产物加速清除</div><div class="detail">EECP促进下肢血液回流→加速转运</div></div>
-      <div class="stat-card"><div class="num" style="color:var(--paper) !important;">微循环</div><div class="label">肌肉微损伤修复</div><div class="detail">改善毛细血管灌注→促进修复</div></div>
+      <div class="stat-card"><div class="num" style="color:#1A1A1A !important;">微循环</div><div class="label">肌肉微损伤修复</div><div class="detail">改善毛细血管灌注→促进修复</div></div>
       <div class="stat-card"><div class="num" style="color:var(--orange) !important;">高原训练</div><div class="label">低氧环境下的血供改善</div><div class="detail">EECP模拟高原适应改善组织氧合</div></div>
     </div>
 
@@ -3568,7 +3849,7 @@
 
     <div class="stat-grid stat-grid-2x2">
       <div class="stat-card"><div class="num red">高应激</div><div class="label">职业特性</div><div class="detail">长期交感神经过度激活→心血管风险↑</div></div>
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">猝死预防</div><div class="label">隐匿性CAD筛查后干预</div><div class="detail">EECP改善无症状缺血</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">猝死预防</div><div class="label">隐匿性CAD筛查后干预</div><div class="detail">EECP改善无症状缺血</div></div>
       <div class="stat-card"><div class="num" style="color:var(--red) !important;">非药物</div><div class="label">不影响战备执勤</div><div class="detail">无药物副作用→不降低战斗力</div></div>
       <div class="stat-card"><div class="num" style="color:var(--orange) !important;">群体现状</div><div class="label">心脑血管疾病是中年干警非因公死亡第一原因</div><div class="detail">职业健康管理刚需</div></div>
     </div>
@@ -3598,7 +3879,7 @@
     <p class="section-lead">上海2026要求康复服务网络全覆盖。EECP是少数能在社区安全运行的心脏康复设备——帮社区卫生中心完成KPI。</p>
 
     <div class="stat-grid stat-grid-2x2">
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">全覆盖</div><div class="label">上海康复网络要求</div><div class="detail">2026卫健委工作要点强制</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">全覆盖</div><div class="label">上海康复网络要求</div><div class="detail">2026卫健委工作要点强制</div></div>
       <div class="stat-card"><div class="num" style="color:var(--purple) !important;">防治康管</div><div class="label">四位一体协同</div><div class="detail">上海慢性病管理新模式</div></div>
       <div class="stat-card"><div class="num" style="color:var(--green) !important;">&lt;1%</div><div class="label">严重不良事件率</div><div class="detail">社区安全运行的核心保证</div></div>
       <div class="stat-card"><div class="num" style="color:var(--ink2) !important;">220V</div><div class="label">普通电源即插即用</div><div class="detail">安装门槛极低</div></div>
@@ -3627,9 +3908,9 @@
     <p class="section-lead">EECP = 心血管健康管理的明星项目。35次疗程带来35次高频客户触点——完美匹配会员制健康管理模型。</p>
 
     <div class="stat-grid stat-grid-2x2">
-      <div class="stat-card"><div class="num" style="color:var(--gold-bright) !important;">35次</div><div class="label">客户触点/疗程</div><div class="detail">完美匹配会员制健康管理</div></div>
+      <div class="stat-card"><div class="num" style="color:#A67C00 !important;">35次</div><div class="label">客户触点/疗程</div><div class="detail">完美匹配会员制健康管理</div></div>
       <div class="stat-card"><div class="num red">自费</div><div class="label">高端患者接受度高</div><div class="detail">无创无痛体验好</div></div>
-      <div class="stat-card"><div class="num" style="color:var(--paper) !important;">差异化</div><div class="label">竞争壁垒</div><div class="detail">周边医院没有的特色项目</div></div>
+      <div class="stat-card"><div class="num" style="color:#1A1A1A !important;">差异化</div><div class="label">竞争壁垒</div><div class="detail">周边医院没有的特色项目</div></div>
       <div class="stat-card"><div class="num" style="color:var(--orange) !important;">抗衰老</div><div class="label">血管年轻化概念</div><div class="detail">高净值客户核心诉求</div></div>
     </div>
 
@@ -3700,35 +3981,35 @@
     <p class="section-lead">EECP不是传统设备，而是「数字化心康平台」的物理载体。以下6大前沿方向代表了未来3-5年心康中心的技术进化路径，也是向院长展示「前瞻性」的核心内容。</p>
 
     <div class="frontier-grid">
-      <div class="frontier-card" style="background:rgba(245,240,232,0.06);">
+      <div class="frontier-card" style="background:#FFFFFF;">
         <div class="f-icon">📊</div>
-        <h4 style="color:var(--paper);">数字康复平台</h4>
-        <p style="color:rgba(245,240,232,0.6);">EECP治疗数据（血流动力学、心率变异、血压变化）实时接入数字康复管理系统，自动生成治疗报告和疗效追踪曲线，支持多中心数据汇总与质控分析。</p>
+        <h4 style="color:#1A1A1A;">数字康复平台</h4>
+        <p style="color:#5A5A5A;">EECP治疗数据（血流动力学、心率变异、血压变化）实时接入数字康复管理系统，自动生成治疗报告和疗效追踪曲线，支持多中心数据汇总与质控分析。</p>
       </div>
-      <div class="frontier-card" style="background:rgba(245,240,232,0.06);">
+      <div class="frontier-card" style="background:#FFFFFF;">
         <div class="f-icon">⌚</div>
-        <h4 style="color:var(--paper);">可穿戴设备联动</h4>
-        <p style="color:rgba(245,240,232,0.6);">智能手环/手表采集日常活动、睡眠、心率数据→输入EECP系统→AI动态调整治疗参数（压力、时序、保压期），实现个性化精准治疗。</p>
+        <h4 style="color:#1A1A1A;">可穿戴设备联动</h4>
+        <p style="color:#5A5A5A;">智能手环/手表采集日常活动、睡眠、心率数据→输入EECP系统→AI动态调整治疗参数（压力、时序、保压期），实现个性化精准治疗。</p>
       </div>
-      <div class="frontier-card" style="background:rgba(245,240,232,0.06);">
+      <div class="frontier-card" style="background:#FFFFFF;">
         <div class="f-icon">🥽</div>
-        <h4 style="color:var(--paper);">VR/AR 沉浸式治疗</h4>
-        <p style="color:rgba(245,240,232,0.6);">患者在60分钟治疗中佩戴VR设备，进入「虚拟自然环境」——降低治疗焦虑、提升依从性。配合生物反馈，实现身心同步康复。</p>
+        <h4 style="color:#1A1A1A;">VR/AR 沉浸式治疗</h4>
+        <p style="color:#5A5A5A;">患者在60分钟治疗中佩戴VR设备，进入「虚拟自然环境」——降低治疗焦虑、提升依从性。配合生物反馈，实现身心同步康复。</p>
       </div>
-      <div class="frontier-card" style="background:rgba(245,240,232,0.06);">
+      <div class="frontier-card" style="background:#FFFFFF;">
         <div class="f-icon">🤖</div>
-        <h4 style="color:var(--paper);">AI辅助决策系统</h4>
-        <p style="color:rgba(245,240,232,0.6);">基于数千例EECP治疗数据训练的AI模型，可自动推荐最佳治疗参数组合，预测患者响应率，识别早期不良反应信号——让基层医生也能达到专家级治疗效果。</p>
+        <h4 style="color:#1A1A1A;">AI辅助决策系统</h4>
+        <p style="color:#5A5A5A;">基于数千例EECP治疗数据训练的AI模型，可自动推荐最佳治疗参数组合，预测患者响应率，识别早期不良反应信号——让基层医生也能达到专家级治疗效果。</p>
       </div>
-      <div class="frontier-card" style="background:rgba(245,240,232,0.06);">
+      <div class="frontier-card" style="background:#FFFFFF;">
         <div class="f-icon">🌐</div>
-        <h4 style="color:var(--paper);">远程心康管理</h4>
-        <p style="color:rgba(245,240,232,0.6);">5G+云平台实现院外EECP数据实时传输，心内科医生远程调参、远程质控。解决区域心康中心「有设备缺专家」的核心痛点。</p>
+        <h4 style="color:#1A1A1A;">远程心康管理</h4>
+        <p style="color:#5A5A5A;">5G+云平台实现院外EECP数据实时传输，心内科医生远程调参、远程质控。解决区域心康中心「有设备缺专家」的核心痛点。</p>
       </div>
-      <div class="frontier-card" style="background:rgba(245,240,232,0.06);">
+      <div class="frontier-card" style="background:#FFFFFF;">
         <div class="f-icon">🧘</div>
-        <h4 style="color:var(--paper);">中西医融合康复</h4>
-        <p style="color:rgba(245,240,232,0.6);">EECP与传统中医康复技术（太极拳、八段锦、穴位刺激）时序耦合——物理改善血流+中医调节气机，中西医协同的心康新模式。</p>
+        <h4 style="color:#1A1A1A;">中西医融合康复</h4>
+        <p style="color:#5A5A5A;">EECP与传统中医康复技术（太极拳、八段锦、穴位刺激）时序耦合——物理改善血流+中医调节气机，中西医协同的心康新模式。</p>
       </div>
     </div>
 
@@ -3748,10 +4029,10 @@
 
     <h3>为什么EECP具备To C潜力？</h3>
     <div class="card-grid">
-      <div class="card" style="background:rgba(245,240,232,0.06);color:var(--paper);border-top-color:var(--red);"><h4 style="color:var(--paper);">🧬 原理普适</h4><p style="color:rgba(245,240,232,0.65);">血管内皮功能随年龄自然衰退——EECP通过剪切力激活eNOS/NO通路改善内皮功能，对任何年龄段的"血管老化"均有潜在益处。</p></div>
-      <div class="card" style="background:rgba(245,240,232,0.06);color:var(--paper);border-top-color:var(--gold-bright);"><h4 style="color:var(--paper);">🛡️ 安全门槛低</h4><p style="color:rgba(245,240,232,0.65);">严重不良事件率&lt;1%，无创无痛无药物，是极少数可以被普通人接受的"医疗级"设备。</p></div>
-      <div class="card" style="background:rgba(245,240,232,0.06);color:var(--paper);border-top-color:var(--purple);"><h4 style="color:var(--paper);">🏃 体验感好</h4><p style="color:rgba(245,240,232,0.65);">"躺着变健康"——无需运动、无需节食、无需打针吃药。完美匹配高端人群"省时省力变健康"的核心诉求。</p></div>
-      <div class="card" style="background:rgba(245,240,232,0.06);color:var(--paper);border-top-color:var(--orange);"><h4 style="color:var(--paper);">📈 可规模化</h4><p style="color:rgba(245,240,232,0.65);">标准疗程（35次×60分钟）→可定价、可打包、可复购。高频客户触点→天然适合会员制。</p></div>
+      <div class="card" style="background:#FFFFFF;color:#1A1A1A;border-top-color:var(--red);"><h4 style="color:#1A1A1A;">🧬 原理普适</h4><p style="color:#5A5A5A;">血管内皮功能随年龄自然衰退——EECP通过剪切力激活eNOS/NO通路改善内皮功能，对任何年龄段的"血管老化"均有潜在益处。</p></div>
+      <div class="card" style="background:#FFFFFF;color:#1A1A1A;border-top-color:#A67C00;"><h4 style="color:#1A1A1A;">🛡️ 安全门槛低</h4><p style="color:#5A5A5A;">严重不良事件率&lt;1%，无创无痛无药物，是极少数可以被普通人接受的"医疗级"设备。</p></div>
+      <div class="card" style="background:#FFFFFF;color:#1A1A1A;border-top-color:var(--purple);"><h4 style="color:#1A1A1A;">🏃 体验感好</h4><p style="color:#5A5A5A;">"躺着变健康"——无需运动、无需节食、无需打针吃药。完美匹配高端人群"省时省力变健康"的核心诉求。</p></div>
+      <div class="card" style="background:#FFFFFF;color:#1A1A1A;border-top-color:var(--orange);"><h4 style="color:#1A1A1A;">📈 可规模化</h4><p style="color:#5A5A5A;">标准疗程（35次×60分钟）→可定价、可打包、可复购。高频客户触点→天然适合会员制。</p></div>
     </div>
 
     <h3>五个To C应用场景</h3>
@@ -3809,7 +4090,7 @@
   <h3>给主任的"设备论证"三句话</h3>
   <div class="card-grid">
     <div class="card red-t"><h4>1. 政策层面</h4><p>14部门联合发文要求康复纳入家庭医生签约。上海2026卫健委要求防治康管协同、康复网络全覆盖。建心康中心是国家要求，不是科室意愿。</p></div>
-    <div class="card gold-t"><h4>2. 学术层面</h4><p>2026年5月28日共识将EECP推荐升级至Ⅰ类/A级——27年来首次。14部国际指南推荐。这不是辅助疗法，是标准治疗。</p></div>
+    <div class="card gold-t"><h4>2. 学术层面</h4><p>2026年5月28日共识将EECP推荐升级至Ⅰ类/A级——27年来首次。13部国内外指南/共识推荐，同年10月高龄老年共识再添1A级。这不是辅助疗法，是标准治疗。</p></div>
     <div class="card purple-t"><h4>3. 经济层面</h4><p>成交价约30万，正常运营约14个月回本。此后为纯利润——日治疗16人，月入2.7万，年入32万+。不含评估增量和心康中心整体增量。</p></div>
   </div>
 
@@ -4166,16 +4447,16 @@
     <h2>广州奥迈医疗 —— 品牌独家优势</h2>
     <p class="section-lead">总设计师周少春博士是新型体外反搏设备研发的奠基人。奥迈不是模仿者，是技术的源头。</p>
 
-    <div class="hl-box red-l" style="background:rgba(245,240,232,0.08);border-left-color:var(--red);color:var(--paper);margin-bottom:32px;">
+    <div class="hl-box red-l" style="background:#FFFFFF;border-left-color:var(--red);color:#1A1A1A;margin-bottom:32px;">
       <strong>技术传承：</strong>周少春博士，心血管医学与生物医学工程双栖专家，医学博士/博士后，主任医师、教授。师从"世界体外反搏之父"郑振声教授，是国内外已上市新型体外反搏设备研发的<strong>总设计师</strong>。2008年创立广州奥迈医疗，追求实用型体外反搏技术持续进化。
     </div>
 
-    <h3 style="color:var(--gold-bright);">12 项独家核心优势</h3>
+    <h3 style="color:#A67C00;">12 项独家核心优势</h3>
 
     <div class="adv-grid">
-      <div class="adv-card gold-l" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">1. 保压期可调设计</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">每个心脏周期充排气后囊内保留小压力，低/中/高三级可调。保压期可保证血流向上传导时间，动脉回流量更多、疗效更好。</div>
+      <div class="adv-card gold-l" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">1. 保压期可调设计</h4>
+        <div class="desc" style="color:#5A5A5A;">每个心脏周期充排气后囊内保留小压力，低/中/高三级可调。保压期可保证血流向上传导时间，动脉回流量更多、疗效更好。</div>
         <div class="benefits">
           <li>治疗效果增加：延长ST段有效治疗时间</li>
           <li>患者舒适度增加：压力阶梯低、肌肉适应性强</li>
@@ -4184,9 +4465,9 @@
         </div>
       </div>
 
-      <div class="adv-card" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">2. 模块化设计</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">心电模块、血氧指脉波模块、血压模块、系统操作模块独立模块化——多个大脑并行处理信息。</div>
+      <div class="adv-card" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">2. 模块化设计</h4>
+        <div class="desc" style="color:#5A5A5A;">心电模块、血氧指脉波模块、血压模块、系统操作模块独立模块化——多个大脑并行处理信息。</div>
         <div class="benefits">
           <li>抗干扰性更强、设备运行更稳定</li>
           <li>故障检修方便——哪个模块坏换哪个</li>
@@ -4194,9 +4475,9 @@
         </div>
       </div>
 
-      <div class="adv-card purple-l" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">3. 超静音设计 ≤61dB</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">气路管道优化设计 + 德国原装进口压缩机 + 专用电磁阀→整机噪音≤61dB(A)。噪音过大会影响植物神经系统，引起血压升高、心律紊乱。</div>
+      <div class="adv-card purple-l" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">3. 超静音设计 ≤61dB</h4>
+        <div class="desc" style="color:#5A5A5A;">气路管道优化设计 + 德国原装进口压缩机 + 专用电磁阀→整机噪音≤61dB(A)。噪音过大会影响植物神经系统，引起血压升高、心律紊乱。</div>
         <div class="benefits">
           <li>保护患者心血管系统不受噪音刺激</li>
           <li>保护操作者听力健康</li>
@@ -4204,27 +4485,27 @@
         </div>
       </div>
 
-      <div class="adv-card orange-l" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">4. 降耗设计 1500W</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">进口压缩机和进口材质专用电磁阀，整机输入功率仅1500W/h。采用220V普通电源即可运行，无需380V三相电。</div>
+      <div class="adv-card orange-l" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">4. 降耗设计 1500W</h4>
+        <div class="desc" style="color:#5A5A5A;">进口压缩机和进口材质专用电磁阀，整机输入功率仅1500W/h。采用220V普通电源即可运行，无需380V三相电。</div>
         <div class="benefits">
           <li>节能降耗，运行成本低</li>
           <li>普通插座即插即用，安装门槛极低</li>
         </div>
       </div>
 
-      <div class="adv-card gold-l" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">5. 房颤病人专属模式</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">奥迈全系标配房颤患者触发模式。心内科房颤患者比例高达30-40%，没有此功能的设备损失接近一半的潜在患者。</div>
+      <div class="adv-card gold-l" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">5. 房颤病人专属模式</h4>
+        <div class="desc" style="color:#5A5A5A;">奥迈全系标配房颤患者触发模式。心内科房颤患者比例高达30-40%，没有此功能的设备损失接近一半的潜在患者。</div>
         <div class="benefits">
           <li>扩大适应患者范围30-40%</li>
           <li>在心律失常情况下依然保证触发精度和安全性</li>
         </div>
       </div>
 
-      <div class="adv-card" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">6. 进口材质外囊套"外硬内软"</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">"外硬"保证压力的有效传导，"内软"保证患者舒适度。气压作用时囊套不会向外凸起泄压。</div>
+      <div class="adv-card" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">6. 进口材质外囊套"外硬内软"</h4>
+        <div class="desc" style="color:#5A5A5A;">"外硬"保证压力的有效传导，"内软"保证患者舒适度。气压作用时囊套不会向外凸起泄压。</div>
         <div class="benefits">
           <li>治疗效果好：压力不泄散，全部作用于患者</li>
           <li>经久耐用：满负荷运载使用寿命3-5年</li>
@@ -4232,47 +4513,47 @@
         </div>
       </div>
 
-      <div class="adv-card purple-l" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">7. TPU环保材质内囊套</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">软中带硬的内囊设计，与患者肌体贴合度更优→动脉血液回流量更多、疗效更好。既环保又耐用。</div>
+      <div class="adv-card purple-l" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">7. TPU环保材质内囊套</h4>
+        <div class="desc" style="color:#5A5A5A;">软中带硬的内囊设计，与患者肌体贴合度更优→动脉血液回流量更多、疗效更好。既环保又耐用。</div>
         <div class="benefits">
           <li>囊套-肌体贴合度高→疗效更强</li>
           <li>使用寿命长、环保安全</li>
         </div>
       </div>
 
-      <div class="adv-card orange-l" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">8. 不锈钢快速接头</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">囊套、床体和管道连接处采用不锈钢快速接头，临床操作方便快捷，耐久性强。</div>
+      <div class="adv-card orange-l" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">8. 不锈钢快速接头</h4>
+        <div class="desc" style="color:#5A5A5A;">囊套、床体和管道连接处采用不锈钢快速接头，临床操作方便快捷，耐久性强。</div>
       </div>
 
-      <div class="adv-card gold-l" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">9. 工业触摸屏 + 纯中文界面</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">工业级触摸屏，抗震耐用，远超商业触控屏。纯中文界面显示，操作直观，学习成本极低。</div>
+      <div class="adv-card gold-l" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">9. 工业触摸屏 + 纯中文界面</h4>
+        <div class="desc" style="color:#5A5A5A;">工业级触摸屏，抗震耐用，远超商业触控屏。纯中文界面显示，操作直观，学习成本极低。</div>
       </div>
 
-      <div class="adv-card" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">10. 安全保护 + 提醒设计</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">压力过高自动保护限制并弹出提示框。心电电极脱落自动保护并提醒。操作者明确知道突发事件原因。</div>
+      <div class="adv-card" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">10. 安全保护 + 提醒设计</h4>
+        <div class="desc" style="color:#5A5A5A;">压力过高自动保护限制并弹出提示框。心电电极脱落自动保护并提醒。操作者明确知道突发事件原因。</div>
       </div>
 
-      <div class="adv-card purple-l" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">11. 滚动推进式数据显示</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">同屏可显示多个充排气周期，波形完整无覆盖。反搏波(D)和收缩波(S)自动标记，方便临床观察疗效。</div>
+      <div class="adv-card purple-l" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">11. 滚动推进式数据显示</h4>
+        <div class="desc" style="color:#5A5A5A;">同屏可显示多个充排气周期，波形完整无覆盖。反搏波(D)和收缩波(S)自动标记，方便临床观察疗效。</div>
       </div>
 
-      <div class="adv-card orange-l" style="background:rgba(245,240,232,0.08);">
-        <h4 style="color:var(--paper);">12. 病人管理系统 + 云端网络</h4>
-        <div class="desc" style="color:rgba(245,240,232,0.6);">治疗信息可存储/分析/输出/打印。局域网云功能实现一台终端指导多台设备。远程操作指导与软件升级。</div>
+      <div class="adv-card orange-l" style="background:#FFFFFF;">
+        <h4 style="color:#1A1A1A;">12. 病人管理系统 + 云端网络</h4>
+        <div class="desc" style="color:#5A5A5A;">治疗信息可存储/分析/输出/打印。局域网云功能实现一台终端指导多台设备。远程操作指导与软件升级。</div>
       </div>
     </div>
 
-    <h3 style="color:var(--gold-bright);margin-top:40px;">售后服务体系——让经销商无后顾之忧</h3>
+    <h3 style="color:#A67C00;margin-top:40px;">售后服务体系——让经销商无后顾之忧</h3>
     <div class="card-grid">
-      <div class="card gold-t" style="background:rgba(245,240,232,0.06);"><h4 style="color:var(--paper);">📚 三级培训体系</h4><p style="color:rgba(245,240,232,0.6);">第一轮装机基础培训 → 第二轮国家级培训基地进修（拿证）→ 第三轮周博士/专家全院培训。月均至少1次跟访。</p></div>
-      <div class="card" style="background:rgba(245,240,232,0.06);"><h4 style="color:var(--paper);">🎓 国家级培训基地</h4><p style="color:rgba(245,240,232,0.6);">复旦大学中山医院、中山大学第一附属医院、河南中医药大学第一附属医院（全国唯一中西医结合体外反搏培训基地，已办4期精品班）。</p></div>
-      <div class="card purple-t" style="background:rgba(245,240,232,0.06);"><h4 style="color:var(--paper);">🔧 办事处覆盖</h4><p style="color:rgba(245,240,232,0.6);">上海、济南、郑州、武汉、苏州均设办事处，每处配备2名专职售后工程师。上海地区由负责人张高雷直接对接。故障立即响应，24小时到达，48小时修复。质保期后仅收配件成本费。</p></div>
-      <div class="card orange-t" style="background:rgba(245,240,232,0.06);"><h4 style="color:var(--paper);">🌍 临床用户遍布国内外</h4><p style="color:rgba(245,240,232,0.6);">设备行销国内外多家三级医院和科研单位，技术先进，性能稳定。可提供实际使用医院以供参观查阅。</p></div>
+      <div class="card gold-t" style="background:#FFFFFF;"><h4 style="color:#1A1A1A;">📚 三级培训体系</h4><p style="color:#5A5A5A;">第一轮装机基础培训 → 第二轮国家级培训基地进修（拿证）→ 第三轮周博士/专家全院培训。月均至少1次跟访。</p></div>
+      <div class="card" style="background:#FFFFFF;"><h4 style="color:#1A1A1A;">🎓 国家级培训基地</h4><p style="color:#5A5A5A;">复旦大学中山医院、中山大学第一附属医院、河南中医药大学第一附属医院（全国唯一中西医结合体外反搏培训基地，已办4期精品班）。</p></div>
+      <div class="card purple-t" style="background:#FFFFFF;"><h4 style="color:#1A1A1A;">🔧 办事处覆盖</h4><p style="color:#5A5A5A;">上海、济南、郑州、武汉、苏州均设办事处，每处配备2名专职售后工程师。上海地区由负责人张高雷直接对接。故障立即响应，24小时到达，48小时修复。质保期后仅收配件成本费。</p></div>
+      <div class="card orange-t" style="background:#FFFFFF;"><h4 style="color:#1A1A1A;">🌍 临床用户遍布国内外</h4><p style="color:#5A5A5A;">设备行销国内外多家三级医院和科研单位，技术先进，性能稳定。可提供实际使用医院以供参观查阅。</p></div>
     </div>
   </div>
 </section>
@@ -4295,6 +4576,7 @@
   <div class="obj-item"><div class="obj-q">Q8: EECP和运动康复哪个更重要？</div><div class="obj-a"><strong>不是二选一，是1+1>2。</strong>EECP改善心肌灌注→为运动康复"解封"心绞痛限制；运动康复改善外周摄氧→巩固EECP疗效。联合方案：<strong>6MWT额外+35m，心绞痛改善率从40-60%提升至70-80%。</strong></div></div>
   <div class="obj-item"><div class="obj-q">Q9: 患者做EECP医保能报销吗？</div><div class="obj-a">各地政策不同。目前大多数地区EECP属于<strong>自费项目</strong>（部分省市已纳入门诊特殊治疗）。但随着2026年Ⅰ类/A级共识发布，纳入医保的预期在加速。一个疗程费用约XX元，相对于一次PCI（数万元）而言性价比极高。同时，私立/高端患者完全自费接受度高。</div></div>
   <div class="obj-item"><div class="obj-q">Q10: 设备坏了怎么办？维修要多久？</div><div class="obj-a">奥迈在济南、郑州、武汉、苏州均设办事处，每处2名专职工程师。故障<strong>立即响应，24小时到达，48小时修复</strong>。如不能及时修复，提供<strong>备用机</strong>确保科室不停诊。质保期后仅收取<strong>配件成本费</strong>，不收工时费。模块化设计使得维修只需更换故障模块，不需更换整块主板。</div></div>
+  <div class="obj-item"><div class="obj-q">Q11: 80岁以上的高龄患者能做EECP吗？安全吗？</div><div class="obj-a">能，而且有专门共识。<strong>《高龄老年人体外反搏临床应用专家共识（2026版）》</strong>（中华老年医学杂志 2026,45(10):1192-1205）专门针对 ≥80 岁人群，20条推荐意见，采用 GRADE 分级：<strong>冠心病（含PCI/CABG术后）、慢性心衰、缺血性脑血管病、轻度认知障碍均为 1A 推荐</strong>。原则是"个体化、低起点、渐进式"——虚弱患者从 0.010~0.020 MPa 起步。IEPR 注册研究中 ≥80 岁患者 76% 完成 35 小时疗程，皮肤损害与心衰发生率与年轻组无显著差异。关键一句话：<strong>高龄患者做不了运动康复、也常经不起手术，EECP反而是最适合他们的方案。</strong></div></div>
 </section>
 
 <!-- ===== 31 ===== -->
@@ -4323,7 +4605,7 @@
     <div class="sec-badge channel">💼 渠道培训</div>
 
     <h2>上海地区用户名单 —— 已装机医院参考</h2>
-    <p class="section-lead" style="color:rgba(245,240,232,0.7);">以下为上海地区已开展 EECP/体外反搏项目的代表性医院。覆盖从顶级三甲到高端国际医院的完整梯队。完整名单（含联系人、装机时间、设备型号）请联系 <strong style="color:var(--gold-bright);">张高雷</strong> 获取。</p>
+    <p class="section-lead" style="color:#5A5A5A;">以下为上海地区已开展 EECP/体外反搏项目的代表性医院。覆盖从顶级三甲到高端国际医院的完整梯队。完整名单（含联系人、装机时间、设备型号）请联系 <strong style="color:#A67C00;">张高雷</strong> 获取。</p>
 
     <!-- 头部三甲梯队 -->
     <div style="margin-bottom:20px;">
@@ -4331,40 +4613,40 @@
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
         <!-- 头部三甲·国家队 -->
 
-        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px 20px;transition:.2s;">
+        <div style="background:#FFFFFF;border:1px solid rgba(26,92,110,0.15);border-radius:10px;padding:18px 20px;transition:.2s;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:1rem;color:#fff;">复旦大学附属中山医院</strong>
+            <strong style="font-size:1rem;color:#1A1A1A;">复旦大学附属中山医院</strong>
             <span style="background:var(--red);color:#fff;font-size:0.65rem;padding:2px 8px;border-radius:3px;font-weight:700;">三甲综合</span>
           </div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.55);margin-bottom:6px;">心内科 · 心脏康复中心</div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.7);line-height:1.6;">全国心衰/康复顶级中心，EECP 常规临床应用 + 科研教学基地。葛均波院士团队所在科室。</div>
+          <div style="font-size:0.82rem;color:#8A8A8A;margin-bottom:6px;">心内科 · 心脏康复中心</div>
+          <div style="font-size:0.82rem;color:#5A5A5A;line-height:1.6;">全国心衰/康复顶级中心，EECP 常规临床应用 + 科研教学基地。葛均波院士团队所在科室。</div>
         </div>
 
-        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px 20px;transition:.2s;">
+        <div style="background:#FFFFFF;border:1px solid rgba(26,92,110,0.15);border-radius:10px;padding:18px 20px;transition:.2s;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:1rem;color:#fff;">复旦大学附属华山医院</strong>
+            <strong style="font-size:1rem;color:#1A1A1A;">复旦大学附属华山医院</strong>
             <span style="background:var(--red);color:#fff;font-size:0.65rem;padding:2px 8px;border-radius:3px;font-weight:700;">三甲综合</span>
           </div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.55);margin-bottom:6px;">心内科</div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.7);line-height:1.6;">全国神经内科+心内科双强，EECP 用于冠心病及脑卒中康复。</div>
+          <div style="font-size:0.82rem;color:#8A8A8A;margin-bottom:6px;">心内科</div>
+          <div style="font-size:0.82rem;color:#5A5A5A;line-height:1.6;">全国神经内科+心内科双强，EECP 用于冠心病及脑卒中康复。</div>
         </div>
 
-        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px 20px;transition:.2s;">
+        <div style="background:#FFFFFF;border:1px solid rgba(26,92,110,0.15);border-radius:10px;padding:18px 20px;transition:.2s;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:1rem;color:#fff;">上海交通大学医学院附属瑞金医院</strong>
+            <strong style="font-size:1rem;color:#1A1A1A;">上海交通大学医学院附属瑞金医院</strong>
             <span style="background:var(--red);color:#fff;font-size:0.65rem;padding:2px 8px;border-radius:3px;font-weight:700;">三甲综合</span>
           </div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.55);margin-bottom:6px;">心脏内科 · 心脏康复科</div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.7);line-height:1.6;">上海心血管王牌，心脏康复科独立建科，EECP 纳入常规康复流程。</div>
+          <div style="font-size:0.82rem;color:#8A8A8A;margin-bottom:6px;">心脏内科 · 心脏康复科</div>
+          <div style="font-size:0.82rem;color:#5A5A5A;line-height:1.6;">上海心血管王牌，心脏康复科独立建科，EECP 纳入常规康复流程。</div>
         </div>
 
-        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px 20px;transition:.2s;">
+        <div style="background:#FFFFFF;border:1px solid rgba(26,92,110,0.15);border-radius:10px;padding:18px 20px;transition:.2s;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:1rem;color:#fff;">上海交通大学医学院附属仁济医院</strong>
+            <strong style="font-size:1rem;color:#1A1A1A;">上海交通大学医学院附属仁济医院</strong>
             <span style="background:var(--red);color:#fff;font-size:0.65rem;padding:2px 8px;border-radius:3px;font-weight:700;">三甲综合</span>
           </div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.55);margin-bottom:6px;">心内科</div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.7);line-height:1.6;">百年仁济，心内科全国前十，PCI 术后康复 EECP 常规应用。</div>
+          <div style="font-size:0.82rem;color:#8A8A8A;margin-bottom:6px;">心内科</div>
+          <div style="font-size:0.82rem;color:#5A5A5A;line-height:1.6;">百年仁济，心内科全国前十，PCI 术后康复 EECP 常规应用。</div>
         </div>
 
       </div>
@@ -4375,40 +4657,40 @@
       <div style="display:inline-block;background:rgba(26,92,110,0.25);color:#8EC5D5;font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:4px;letter-spacing:1px;margin-bottom:12px;">🏥 市属综合 & 中西医结合</div>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
 
-        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px 20px;transition:.2s;">
+        <div style="background:#FFFFFF;border:1px solid rgba(26,92,110,0.15);border-radius:10px;padding:18px 20px;transition:.2s;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:1rem;color:#fff;">同济大学附属同济医院</strong>
+            <strong style="font-size:1rem;color:#1A1A1A;">同济大学附属同济医院</strong>
             <span style="background:var(--blue);color:#fff;font-size:0.65rem;padding:2px 8px;border-radius:3px;font-weight:700;">三甲</span>
           </div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.55);margin-bottom:6px;">心血管内科 · 康复医学科</div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.7);line-height:1.6;">大康复学科群，心康+康复联合模式，EECP 多科室协同应用。</div>
+          <div style="font-size:0.82rem;color:#8A8A8A;margin-bottom:6px;">心血管内科 · 康复医学科</div>
+          <div style="font-size:0.82rem;color:#5A5A5A;line-height:1.6;">大康复学科群，心康+康复联合模式，EECP 多科室协同应用。</div>
         </div>
 
-        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px 20px;transition:.2s;">
+        <div style="background:#FFFFFF;border:1px solid rgba(26,92,110,0.15);border-radius:10px;padding:18px 20px;transition:.2s;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:1rem;color:#fff;">上海市第一人民医院</strong>
+            <strong style="font-size:1rem;color:#1A1A1A;">上海市第一人民医院</strong>
             <span style="background:var(--blue);color:#fff;font-size:0.65rem;padding:2px 8px;border-radius:3px;font-weight:700;">三甲</span>
           </div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.55);margin-bottom:6px;">心内科</div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.7);line-height:1.6;">上海市属最大综合医院之一，心内科历史悠久，EECP 临床应用多年。</div>
+          <div style="font-size:0.82rem;color:#8A8A8A;margin-bottom:6px;">心内科</div>
+          <div style="font-size:0.82rem;color:#5A5A5A;line-height:1.6;">上海市属最大综合医院之一，心内科历史悠久，EECP 临床应用多年。</div>
         </div>
 
-        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px 20px;transition:.2s;">
+        <div style="background:#FFFFFF;border:1px solid rgba(26,92,110,0.15);border-radius:10px;padding:18px 20px;transition:.2s;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:1rem;color:#fff;">上海市第六人民医院</strong>
+            <strong style="font-size:1rem;color:#1A1A1A;">上海市第六人民医院</strong>
             <span style="background:var(--blue);color:#fff;font-size:0.65rem;padding:2px 8px;border-radius:3px;font-weight:700;">三甲</span>
           </div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.55);margin-bottom:6px;">心内科 · 康复医学科</div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.7);line-height:1.6;">以骨科/内分泌见长的综合性三甲，糖尿病合并心血管病变患者 EECP 康复。</div>
+          <div style="font-size:0.82rem;color:#8A8A8A;margin-bottom:6px;">心内科 · 康复医学科</div>
+          <div style="font-size:0.82rem;color:#5A5A5A;line-height:1.6;">以骨科/内分泌见长的综合性三甲，糖尿病合并心血管病变患者 EECP 康复。</div>
         </div>
 
-        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px 20px;transition:.2s;">
+        <div style="background:#FFFFFF;border:1px solid rgba(26,92,110,0.15);border-radius:10px;padding:18px 20px;transition:.2s;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:1rem;color:#fff;">上海中医药大学附属龙华医院</strong>
+            <strong style="font-size:1rem;color:#1A1A1A;">上海中医药大学附属龙华医院</strong>
             <span style="background:var(--gold);color:#333;font-size:0.65rem;padding:2px 8px;border-radius:3px;font-weight:700;">三甲中医</span>
           </div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.55);margin-bottom:6px;">心病科 · 康复科</div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.7);line-height:1.6;">全国中医标杆，中西医结合心脏康复，EECP + 中医药特色方案。</div>
+          <div style="font-size:0.82rem;color:#8A8A8A;margin-bottom:6px;">心病科 · 康复科</div>
+          <div style="font-size:0.82rem;color:#5A5A5A;line-height:1.6;">全国中医标杆，中西医结合心脏康复，EECP + 中医药特色方案。</div>
         </div>
 
       </div>
@@ -4416,24 +4698,24 @@
 
     <!-- 高端国际 -->
     <div style="margin-bottom:16px;">
-      <div style="display:inline-block;background:rgba(212,168,67,0.15);color:var(--gold-bright);font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:4px;letter-spacing:1px;margin-bottom:12px;">🌍 高端国际医疗</div>
+      <div style="display:inline-block;background:rgba(212,168,67,0.15);color:#A67C00;font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:4px;letter-spacing:1px;margin-bottom:12px;">🌍 高端国际医疗</div>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
 
-        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,168,67,0.2);border-radius:10px;padding:18px 20px;transition:.2s;grid-column:1/-1;max-width:600px;justify-self:center;width:100%;">
+        <div style="background:#FFFFFF;border:1px solid rgba(212,168,67,0.2);border-radius:10px;padding:18px 20px;transition:.2s;grid-column:1/-1;max-width:600px;justify-self:center;width:100%;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:1rem;color:#fff;">上海嘉会国际医院</strong>
+            <strong style="font-size:1rem;color:#1A1A1A;">上海嘉会国际医院</strong>
             <span style="background:var(--gold);color:#333;font-size:0.65rem;padding:2px 8px;border-radius:3px;font-weight:700;">国际JCI</span>
           </div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.55);margin-bottom:6px;">心脏中心 / 国际部</div>
-          <div style="font-size:0.82rem;color:rgba(245,240,232,0.7);line-height:1.6;">美国哥伦比亚大学医学中心合作，高端国际患者群体，EECP 服务于国际化健康管理。</div>
+          <div style="font-size:0.82rem;color:#8A8A8A;margin-bottom:6px;">心脏中心 / 国际部</div>
+          <div style="font-size:0.82rem;color:#5A5A5A;line-height:1.6;">美国哥伦比亚大学医学中心合作，高端国际患者群体，EECP 服务于国际化健康管理。</div>
         </div>
 
       </div>
     </div>
 
     <!-- 底部提示 -->
-    <div style="margin-top:16px; padding:14px 20px; background:rgba(212,168,67,0.06); border:1px dashed rgba(212,168,67,0.2); border-radius:8px; font-size:0.84rem; color:rgba(245,240,232,0.5); line-height:1.7;">
-      ⚠️ 以上为上海地区<strong style="color:var(--gold-bright);">代表性</strong>用户名单（持续更新中）。完整名单含联系人、装机时间、设备型号等详细信息，请联系 <strong style="color:var(--gold-bright);">张高雷</strong>（上海地区负责人）获取。<br/>
+    <div style="margin-top:16px; padding:14px 20px; background:rgba(212,168,67,0.06); border:1px dashed rgba(212,168,67,0.2); border-radius:8px; font-size:0.84rem; color:#8A8A8A; line-height:1.7;">
+      ⚠️ 以上为上海地区<strong style="color:#A67C00;">代表性</strong>用户名单（持续更新中）。完整名单含联系人、装机时间、设备型号等详细信息，请联系 <strong style="color:#A67C00;">张高雷</strong>（上海地区负责人）获取。<br/>
       💡 拜访前可提前预约参观已在运行业务的医院，增强客户信任感。
     </div>
   </div>
@@ -4458,7 +4740,7 @@
     <div class="toolkit-card gold-t">
       <h4>📊 场景二：学术说服（科室会）</h4>
       <div class="script">
-        "我先用三个数据说明EECP的循证基础：<strong>14部</strong>国际指南推荐；RCT数据心绞痛<strong>改善率71%</strong>；严重不良事件率<strong>&lt;1%</strong>。今年共识把EECP归纳为<strong>五大核心价值</strong>：改善灌注、促进侧支、修复内皮、提升运动耐量、降低MACE。贵院PCI术后每年XX例，其中30%做EECP，就是XX例增量。"
+        "我先用三个数据说明EECP的循证基础：<strong>13部</strong>国内外指南/共识推荐（今年5月升级Ⅰ类/A级、10月高龄共识再添1A）；RCT数据心绞痛<strong>改善率71%</strong>；严重不良事件率<strong>&lt;1%</strong>。今年共识把EECP归纳为<strong>五大核心价值</strong>：改善灌注、促进侧支、修复内皮、提升运动耐量、降低MACE。贵院PCI术后每年XX例，其中30%做EECP，就是XX例增量。"
       </div>
     </div>
     <div class="toolkit-card">
@@ -4534,7 +4816,7 @@
 <section class="footer">
   <p>气囊式体外反搏系统 · 渠道培训手册</p>
   <p style="margin-top:6px;">奥迈医疗-上海负责人-张高雷</p>
-  <p style="margin-top:14px;color:rgba(245,240,232,0.25);">本手册所有临床数据均为公开文献数据。产品技术参数以广州奥迈医疗官方公布为准。</p>
+  <p style="margin-top:14px;color:#8A8A8A;">本手册所有临床数据均为公开文献数据。产品技术参数以广州奥迈医疗官方公布为准。</p>
 </section>
 
 <!-- ===== MOBILE PAGE BAR ===== -->
@@ -4553,6 +4835,7 @@ var pages = [
   {id:'policy',title:'政策东风'},
   {id:'center-policy',title:'中心建设政策'},
   {id:'center-equip',title:'设备配置标准'},
+  {id:'center-layout',title:'中心平面布置方案'},
   {id:'tech-history',title:'技术发展历程'},
   {id:'principle',title:'工作原理'},
   {id:'nanshui',title:'南水北调血流动力学'},
@@ -4870,68 +5153,17 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') closeQRModal();
 });
 
-// ===== NAV Adaptive: system dark mode + sunrise/sunset + manual toggle =====
+// ===== NAV Theme: 固定浅色（白/米白主调） =====
+// 原逻辑含"晚间 19 点后 / 系统深色自动切换 + 手动切换"，但深色模式的背景适配不完整，
+// 会出现浅底浅字不可读。现固定为浅色：忽略 localStorage 残留偏好与系统/时间自动切换。
 (function() {
   var topnav = document.getElementById('topnav');
   var drawer = document.getElementById('navDrawer');
   var themeBtn = document.getElementById('themeToggle');
-
-  // 1) 读取手动偏好（localStorage 优先于系统 / 时间）
-  var storedPref = null;
-  try { storedPref = localStorage.getItem('omay-theme'); } catch(e) {}
-
-  function isTimeDark() {
-    var hour = new Date().getHours();
-    return (hour < 6 || hour >= 19);
-  }
-
-  function applyTheme(mode) {
-    // mode: 'dark' | 'light' | 'auto'
-    var resolved;
-    if (mode === 'auto') {
-      var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      resolved = isTimeDark() || sysDark ? 'dark' : 'light';
-    } else {
-      resolved = mode;
-    }
-    var isDark = (resolved === 'dark');
-    document.body.classList.toggle('dark-mode', isDark);
-    if (topnav) topnav.classList.toggle('nav-dark', isDark);
-    if (drawer) drawer.classList.toggle('nav-dark-drawer', isDark);
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-pressed', String(isDark));
-      themeBtn.title = isDark ? '切换到浅色' : '切换到深色';
-    }
-  }
-
-  // 2) 初始化
-  applyTheme(storedPref || 'auto');
-
-  // 3) 手动切换按钮：light ⇄ dark（取消 auto）
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function() {
-      var nowDark = document.body.classList.contains('dark-mode');
-      var next = nowDark ? 'light' : 'dark';
-      try { localStorage.setItem('omay-theme', next); } catch(e) {}
-      applyTheme(next);
-    });
-  }
-
-  // 4) 跟随系统 dark mode 变化（仅在 auto 时响应）
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
-      var cur = null;
-      try { cur = localStorage.getItem('omay-theme'); } catch(e) {}
-      if (!cur) applyTheme('auto');
-    });
-  }
-
-  // 5) 时间切换（仅在 auto 时响应，每 15 分钟）
-  setInterval(function() {
-    var cur = null;
-    try { cur = localStorage.getItem('omay-theme'); } catch(e) {}
-    if (!cur) applyTheme('auto');
-  }, 15 * 60 * 1000);
+  document.body.classList.remove('dark-mode');
+  if (topnav) topnav.classList.remove('nav-dark');
+  if (drawer) drawer.classList.remove('nav-dark-drawer');
+  if (themeBtn) themeBtn.style.display = 'none';
 })();
 
 // ===== 动效系统 =====
@@ -5187,3 +5419,4 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close
 </script>
 </body>
 </html>
+<!-- deploy trigger: Fri Jun 26 16:29:59 UTC 2026 -->
